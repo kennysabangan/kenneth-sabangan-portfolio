@@ -12,7 +12,7 @@ const display = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const title = `${site.name} | ${site.role}`;
+const title = `${site.name}, ${site.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,9 +24,15 @@ export const metadata: Metadata = {
   keywords: [
     "Kenneth Sabangan",
     "ScaleSolving LLC",
-    "AI automation developer",
+    "full-stack developer",
+    "AI developer",
+    "AI agent developer",
     "AI chatbot developer",
+    "workflow automation",
+    "integrate AI into existing app",
     "Next.js developer",
+    "Supabase developer",
+    "SaaS MVP",
     "web developer for hire",
     "SaaS dashboard",
     "landing page developer",

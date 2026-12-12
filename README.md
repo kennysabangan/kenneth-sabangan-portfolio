@@ -1,28 +1,50 @@
 # Kenneth Sabangan: Developer Portfolio
 
-> AI automation and web developer, founder of ScaleSolving LLC: chatbots, workflow automations, websites and SaaS dashboards that save businesses time.
+> Kenneth Sabangan, Full-Stack & AI Developer and founder of ScaleSolving LLC: custom-coded AI agents, chatbots, websites and production-ready SaaS MVPs, or AI integrated into your existing app.
 
 **Live site (planned):** https://kenneth-sabangan.vercel.app
 
 ![Desktop screenshot of the portfolio](docs/screenshot-desktop.jpg)
 
 <p align="center">
-  <img src="docs/screenshot-mobile.jpg" alt="Mobile screenshot of the portfolio at 390px" width="300" />
+  <img src="docs/screenshot-mobile.jpg" alt="Mobile screenshot of the portfolio at 375px" width="300" />
 </p>
 
 ## Features
 
-- **Hero** with photo, name, role, "6+ years coding" and clear hire / demo CTAs
-- **Services**: AI automation & chatbots, websites & funnels, SaaS dashboards
-- **Featured demos** as cards with a screenshot slot, one-line pitch, and Live demo + Code buttons
-- **Tech stack**, **process** (discovery → build → launch → support), **hire me** (Fiverr, Upwork, LinkedIn) and **contact**
+- **Hero**: "Kenneth Sabangan, Full-Stack & AI Developer" with photo, "6+ years coding" and clear hire / demo CTAs
+- **Services**:
+  - AI agents, chatbots & workflow automation (custom code + APIs)
+  - Custom websites, landing pages & booking funnels
+  - SaaS MVPs, dashboards & admin apps
+  - Fixes, integrations & taking prototypes to production
+- **Featured demos** as cards with a screenshot slot, one-line pitch, and Live demo + Code buttons:
+  - AI Customer Support Chatbot (website + WhatsApp, booking, human handoff)
+  - AI Lead-Qualification Agent (CRM, email, calendar, Slack, human review)
+  - Landing Page & Booking Funnel
+  - SaaS MVP Dashboard (Next.js + Supabase, auth, billing, AI insights)
+  - Website Clone & Redesign
+- **Tech stack**: Next.js, React, TypeScript, Supabase, Node, Vercel, Claude API, OpenAI API, MCP, Stripe, REST APIs/webhooks
+- **Process** (discovery → build → launch → support), **hire me** (Fiverr, Upwork, LinkedIn) and **contact**
 - All content in one file: [`config/site.ts`](config/site.ts) (demos, services, links, stack, photo URL, Upwork URL)
 - SEO: title/description, canonical URL, Open Graph + Twitter cards, generated OG image, `robots.txt`, `sitemap.xml`, JSON-LD Person schema
-- Light mode only, responsive with no horizontal scrolling (checked at 375, 390, 768 and 1440px)
+- Light mode only, responsive with no horizontal scrolling (checked at 375, 390, 768 and 1440px; screenshots at 1440px desktop and 375px mobile)
 - Licensed Unsplash photos stored locally in `public/images`
 - No environment variables required
 
-## Tech stack
+## Upwork-style use cases
+
+Typical jobs this portfolio is built to win:
+
+- "Add an AI chatbot to our website and WhatsApp that books appointments and hands off to staff"
+- "Integrate AI into our existing app (Claude or OpenAI API) to summarize, classify or draft replies"
+- "Build an AI agent that qualifies leads, updates our CRM, books calls and alerts us in Slack"
+- "Custom-coded landing page and booking funnel to replace our slow template site"
+- "SaaS MVP in Next.js + Supabase with auth, Stripe billing and an admin dashboard"
+- "Fix our Lovable/Bolt/no-code prototype and make it production-ready"
+- "Connect Stripe, a CRM, a calendar and webhooks so our tools stop needing manual copy-paste"
+
+## Tech stack (this site)
 
 - [Next.js 16](https://nextjs.org) (App Router) + React 19
 - TypeScript

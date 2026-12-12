@@ -61,17 +61,23 @@ export function Hero() {
             <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
             <span className="truncate">Available for new projects</span>
           </p>
-          <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-ink sm:text-6xl md:text-[4.25rem]">
-            {site.name}
+          <h1 className="mt-6 font-semibold tracking-tight text-ink">
+            <span className="block text-[2.6rem] leading-[1.05] sm:text-6xl md:text-[3.25rem] lg:text-[4rem]">
+              {site.name}
+              <span className="sr-only">,</span>
+            </span>
+            <span className="mt-3 block text-2xl leading-tight text-brand sm:text-3xl md:text-[2.1rem]">
+              {site.role}
+            </span>
           </h1>
-          <p className="mt-4 text-lg font-medium text-pretty text-ink sm:text-xl">
-            AI Automation &amp; Web Developer,{" "}
-            <span className="text-muted">Founder of {site.company}</span>
+          <p className="mt-4 text-base font-medium text-pretty text-muted sm:text-lg">
+            Founder of {site.company} &middot;{" "}
+            <span className="whitespace-nowrap">{site.yearsCoding}</span>
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted">
             I build{" "}
-            <em className="font-display text-[1.2em] text-ink italic">AI chatbots, automations</em>{" "}
-            and fast websites that save your team hours every week and turn more visitors into customers.
+            <em className="font-display text-[1.2em] text-ink italic">custom-coded AI agents</em>, chatbots, websites
+            and SaaS MVPs, or integrate AI into your existing app, and ship them production-ready.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="#hire">
@@ -85,7 +91,7 @@ export function Hero() {
             {[
               ["6+", "years coding"],
               ["5", "demo projects"],
-              ["3", "core services"],
+              ["4", "core services"],
             ].map(([value, label]) => (
               <div key={label} className="min-w-0">
                 <dt className="sr-only">{label}</dt>
@@ -127,9 +133,9 @@ export function Services() {
         <SectionHeading
           eyebrow="Services"
           title="What I can build for your business"
-          intro="Three focused offers, each delivered with clean code, a live preview link and a clear fixed scope."
+          intro="Custom code and real APIs, not templates. Every project ships production-ready, with a live preview link and a clear fixed scope."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {services.map((s) => (
             <article
               key={s.title}
@@ -140,12 +146,12 @@ export function Services() {
                   src={s.image}
                   alt={s.imageAlt}
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-semibold tracking-tight text-ink">{s.title}</h3>
+                <h3 className="text-xl leading-snug font-semibold tracking-tight text-balance text-ink">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{s.pitch}</p>
                 <ul className="mt-5 space-y-2.5 text-sm text-ink">
                   {s.points.map((p) => (
@@ -170,7 +176,7 @@ export function Demos() {
       <Container>
         <SectionHeading
           eyebrow="Featured demos"
-          title="Working demos you can click through"
+          title="Production-ready demos you can click through"
           intro="Each project uses fictional sample businesses and data, so you can try the real thing before we talk."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -241,23 +247,19 @@ export function Stack() {
       <Container>
         <SectionHeading
           eyebrow="Tech stack"
-          title="Modern, proven tools"
-          intro="I pick boring, reliable technology so your project is fast, secure and easy to maintain."
+          title="Modern, production-ready tools"
+          intro="A proven stack for custom-coded apps and AI integrations that are fast, secure and easy for your team to maintain."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {techStack.map((g) => (
-            <div key={g.group} className="min-w-0 rounded-3xl border border-line bg-white p-6">
-              <h3 className="text-sm font-semibold text-ink">{g.group}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {g.items.map((i) => (
-                  <li key={i} className="rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink">
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <ul className="mt-10 flex flex-wrap gap-2.5">
+          {techStack.map((t) => (
+            <li
+              key={t}
+              className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink shadow-sm sm:text-base"
+            >
+              {t}
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

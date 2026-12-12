@@ -15,15 +15,15 @@ export const GITHUB_USER = "kennysabangan";
 
 export const site = {
   name: "Kenneth Sabangan",
-  role: "AI Automation & Web Developer",
+  role: "Full-Stack & AI Developer",
   company: "ScaleSolving LLC",
-  roleLine: "AI Automation & Web Developer, Founder of ScaleSolving LLC",
+  roleLine: "Full-Stack & AI Developer, Founder of ScaleSolving LLC",
   codingSince: 2020,
   yearsCoding: "6+ years coding",
   url: "https://kenneth-sabangan.vercel.app",
   email: "hello@scalesolving.com",
   description:
-    "Kenneth Sabangan is an AI automation and web developer and founder of ScaleSolving LLC. He builds AI chatbots, workflow automations, high-converting websites and SaaS dashboards with Next.js and TypeScript.",
+    "Kenneth Sabangan is a full-stack & AI developer and founder of ScaleSolving LLC. He builds custom-coded AI agents, chatbots, workflow automations, websites, booking funnels and production-ready SaaS MVPs with Next.js, TypeScript and Supabase, and integrates AI into existing apps.",
   links: {
     github: `https://github.com/${GITHUB_USER}`,
     fiverr: "https://www.fiverr.com/ksabanga",
@@ -50,40 +50,52 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    title: "AI automation & chatbots",
+    title: "AI agents, chatbots & workflow automation (custom code + APIs)",
     pitch:
-      "Customer support bots and back-office automations that answer, route and update your tools while you sleep.",
+      "Custom-coded AI agents and chatbots built on the Claude and OpenAI APIs, or AI integrated into your existing app.",
     points: [
-      "Chatbots trained on your docs and FAQs",
-      "Lead capture, triage and CRM updates",
-      "Email, form and spreadsheet workflows",
+      "Website and WhatsApp chatbots with human handoff",
+      "Lead qualification, CRM, email and Slack workflows",
+      "MCP tools, webhooks and API integrations",
     ],
     image: "/images/service-ai.webp",
     imageAlt: "Person chatting on a phone in front of a laptop",
   },
   {
-    title: "Websites & funnels",
+    title: "Custom websites, landing pages & booking funnels",
     pitch:
-      "Fast, conversion-focused sites and landing pages that turn visitors into booked calls and sales.",
+      "Fast, custom-coded sites and funnels that turn visitors into booked calls, appointments and sales.",
     points: [
-      "Landing pages and multi-step funnels",
-      "Redesigns of slow or dated sites",
-      "SEO metadata, analytics and forms",
+      "Landing pages with booking and lead forms",
+      "Multi-step funnels with analytics and tracking",
+      "Redesigns of slow or dated websites",
     ],
     image: "/images/service-web.webp",
     imageAlt: "Team sketching website wireframes on paper next to a laptop",
   },
   {
-    title: "SaaS dashboards",
+    title: "SaaS MVPs, dashboards & admin apps",
     pitch:
-      "Clean admin panels and analytics dashboards that make your data easy to read and act on.",
+      "Production-ready MVPs on Next.js and Supabase, with the auth, billing and dashboards a real product needs.",
     points: [
-      "Auth, roles and billing-ready structure",
-      "Charts, tables, filters and exports",
-      "Integrations with Stripe, Supabase and APIs",
+      "Auth, roles and Stripe billing",
+      "Dashboards, admin panels, tables and charts",
+      "AI features such as insights and summaries",
     ],
     image: "/images/service-saas.webp",
     imageAlt: "Laptop showing an analytics dashboard with charts",
+  },
+  {
+    title: "Fixes, integrations & taking prototypes to production",
+    pitch:
+      "Got a no-code or AI-generated prototype that breaks under real use? I make it stable, secure and production-ready.",
+    points: [
+      "Bug fixes, performance and security cleanup",
+      "Stripe, CRM, calendar and third-party API integrations",
+      "Deployment, monitoring and handover docs",
+    ],
+    image: "/images/service-fixes.webp",
+    imageAlt: "Laptop showing source code on a clean desk",
   },
 ];
 
@@ -104,42 +116,42 @@ export const demos: Demo[] = [
   {
     name: "AI Customer Support Chatbot",
     pitch:
-      "A support assistant that answers questions from a sample store's help docs and hands off to a human when needed.",
+      "A website and WhatsApp chatbot for a sample clinic that answers FAQs, books appointments and hands off to a human when needed.",
     liveUrl: "kenneth-ai-chatbot.vercel.app",
     repo: "ai-customer-support-chatbot",
     image: "/images/demo-chatbot.webp",
     imageAlt: "Hands typing on a laptop, representing a support chat",
-    tags: ["Next.js", "LLM API", "RAG"],
+    tags: ["Claude API", "WhatsApp", "Booking"],
   },
   {
-    name: "AI Workflow Automation",
+    name: "AI Lead-Qualification Agent",
     pitch:
-      "Turns incoming leads and emails into summarized, prioritized tasks for a sample agency team.",
+      "Scores inbound leads, updates the CRM, drafts emails, books calendar slots and pings Slack, with a human review step before anything is sent.",
     liveUrl: "kenneth-ai-workflow.vercel.app",
     repo: "ai-workflow-automation",
     image: "/images/demo-workflow.webp",
     imageAlt: "Team working together on laptops around a table",
-    tags: ["TypeScript", "AI", "Webhooks"],
+    tags: ["AI agent", "CRM", "Slack"],
   },
   {
-    name: "Landing Page & Funnel Build",
+    name: "Landing Page & Booking Funnel",
     pitch:
-      "A high-converting landing page and booking funnel for a fictional fitness studio.",
+      "A custom-coded landing page and booking funnel for a fictional fitness studio, built to turn visitors into booked trials.",
     liveUrl: "kenneth-funnel-demo.vercel.app",
     repo: "landing-page-funnel-build",
     image: "/images/demo-funnel.webp",
     imageAlt: "Website design shown on a monitor, tablet and phone",
-    tags: ["Next.js", "Tailwind", "Forms"],
+    tags: ["Next.js", "Tailwind", "Booking"],
   },
   {
-    name: "SaaS Analytics Dashboard",
+    name: "SaaS MVP Dashboard",
     pitch:
-      "Revenue, signups and churn for a sample SaaS product, with filters and clean charts.",
+      "A production-ready SaaS MVP on Next.js and Supabase with auth, Stripe billing and AI-generated insights on sample data.",
     liveUrl: "kenneth-saas-dashboard.vercel.app",
     repo: "saas-analytics-dashboard",
     image: "/images/demo-dashboard.webp",
     imageAlt: "Monitor displaying an analytics dashboard with charts",
-    tags: ["React", "Charts", "TypeScript"],
+    tags: ["Supabase", "Stripe", "AI insights"],
   },
   {
     name: "Website Clone & Redesign",
@@ -153,23 +165,18 @@ export const demos: Demo[] = [
   },
 ];
 
-export const techStack: { group: string; items: string[] }[] = [
-  {
-    group: "Frontend",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML & CSS"],
-  },
-  {
-    group: "Backend & data",
-    items: ["Node.js", "Python", "PostgreSQL", "Supabase", "REST APIs"],
-  },
-  {
-    group: "AI & automation",
-    items: ["OpenAI API", "Claude API", "RAG & embeddings", "n8n", "Zapier", "Make"],
-  },
-  {
-    group: "Ship & grow",
-    items: ["Vercel", "Stripe", "Git & GitHub", "Google Analytics", "SEO"],
-  },
+export const techStack: string[] = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Supabase",
+  "Node",
+  "Vercel",
+  "Claude API",
+  "OpenAI API",
+  "MCP",
+  "Stripe",
+  "REST APIs/webhooks",
 ];
 
 export const processSteps = [

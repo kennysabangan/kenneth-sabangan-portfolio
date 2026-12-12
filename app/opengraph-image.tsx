@@ -46,7 +46,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 32, marginTop: 8, color: "#475569" }}>{`Founder of ${site.company}`}</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 26 }}>
-          {["AI chatbots", "Automations", "Websites & funnels", "SaaS dashboards"].map((t) => (
+          {["AI agents", "Chatbots", "Websites & funnels", "SaaS MVPs"].map((t) => (
             <div
               key={t}
               style={{
