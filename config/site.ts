@@ -42,8 +42,8 @@ export const navLinks = [
 export const stats = [
   { value: 150, suffix: "+", label: "public repos on GitHub" },
   { value: 6, suffix: "+", label: "years writing code" },
-  { value: 10, suffix: "", label: "live products & demos below" },
-  { value: 4, suffix: "", label: "ways I help teams ship" },
+  { value: 4, suffix: "", label: "real products shipped" },
+  { value: 5, suffix: "", label: "live demo builds to try" },
 ] as const;
 
 export type Project = {
@@ -58,9 +58,14 @@ export type Project = {
   image: string;
   tags: string[];
   accent: "blue" | "lime" | "pink" | "orange" | "violet";
+  /** Portfolio demo with fictional businesses and sample data (not a real product). */
+  demo?: boolean;
 };
 
-/** Real, deployed projects. Screenshots were captured from the live URLs. */
+/**
+ * Real products first, then demo builds (fictional businesses, sample data).
+ * Screenshots were captured from the live URLs.
+ */
 export const projects: Project[] = [
   {
     name: "OneTapRent",
@@ -74,39 +79,6 @@ export const projects: Project[] = [
     accent: "blue",
   },
   {
-    name: "Orbitra SaaS MVP",
-    kind: "SaaS MVP demo",
-    pitch:
-      "Production-ready SaaS starter on Next.js + Supabase: auth, roles, Stripe billing and plain-English AI insights on revenue data.",
-    live: "kenneth-saas-dashboard.vercel.app",
-    repo: "saas-analytics-dashboard",
-    image: "/projects/kenneth-saas-dashboard.webp",
-    tags: ["Supabase", "Stripe", "AI insights"],
-    accent: "violet",
-  },
-  {
-    name: "AI Lead-Qualification Agent",
-    kind: "AI agent",
-    pitch:
-      "An LLM agent with tool calling that scores every lead, updates the CRM, drafts email, books calendar slots and pings Slack, with human review.",
-    live: "kenneth-ai-workflow.vercel.app",
-    repo: "ai-workflow-automation",
-    image: "/projects/kenneth-ai-workflow.webp",
-    tags: ["Tool calling", "CRM", "Slack"],
-    accent: "lime",
-  },
-  {
-    name: "AI Support Chatbot",
-    kind: "AI chatbot",
-    pitch:
-      "Website + WhatsApp assistant for a fictional HVAC company: answers from a knowledge base, books jobs and hands off to a human.",
-    live: "kenneth-ai-chatbot.vercel.app",
-    repo: "ai-customer-support-chatbot",
-    image: "/projects/kenneth-ai-chatbot.webp",
-    tags: ["Claude", "OpenAI", "WhatsApp"],
-    accent: "orange",
-  },
-  {
     name: "ReduceTax",
     kind: "SaaS product",
     pitch:
@@ -115,7 +87,7 @@ export const projects: Project[] = [
     repo: "ReduceTax",
     image: "/projects/reducetax.webp",
     tags: ["Next.js", "TypeScript", "Proposals"],
-    accent: "blue",
+    accent: "lime",
   },
   {
     name: "Shelf & Shed",
@@ -129,17 +101,6 @@ export const projects: Project[] = [
     accent: "pink",
   },
   {
-    name: "UnitFlow",
-    kind: "AI dashboard",
-    pitch:
-      "AI-assisted inventory and listing-readiness dashboard that flags missing prices, photos and mismatched data before units go live.",
-    live: "unitflow.vercel.app",
-    repo: "unitflow",
-    image: "/projects/unitflow.webp",
-    tags: ["Next.js", "AI", "Dashboard"],
-    accent: "lime",
-  },
-  {
     name: "SwitchTo8",
     kind: "Product site + tools",
     pitch:
@@ -151,6 +112,42 @@ export const projects: Project[] = [
     accent: "orange",
   },
   {
+    name: "Orbitra SaaS MVP",
+    kind: "SaaS MVP",
+    pitch:
+      "Production-ready SaaS starter on Next.js + Supabase: auth, roles, Stripe billing and plain-English AI insights on revenue data.",
+    live: "kenneth-saas-dashboard.vercel.app",
+    repo: "saas-analytics-dashboard",
+    image: "/projects/kenneth-saas-dashboard.webp",
+    tags: ["Supabase", "Stripe", "AI insights"],
+    accent: "violet",
+    demo: true,
+  },
+  {
+    name: "AI Lead-Qualification Agent",
+    kind: "AI agent",
+    pitch:
+      "An LLM agent with tool calling that scores every lead, updates the CRM, drafts email, books calendar slots and pings Slack, with human review.",
+    live: "kenneth-ai-workflow.vercel.app",
+    repo: "ai-workflow-automation",
+    image: "/projects/kenneth-ai-workflow.webp",
+    tags: ["Tool calling", "CRM", "Slack"],
+    accent: "lime",
+    demo: true,
+  },
+  {
+    name: "AI Support Chatbot",
+    kind: "AI chatbot",
+    pitch:
+      "Website + WhatsApp assistant for a fictional HVAC company: answers from a knowledge base, books jobs and hands off to a human.",
+    live: "kenneth-ai-chatbot.vercel.app",
+    repo: "ai-customer-support-chatbot",
+    image: "/projects/kenneth-ai-chatbot.webp",
+    tags: ["Claude", "OpenAI", "WhatsApp"],
+    accent: "orange",
+    demo: true,
+  },
+  {
     name: "Solar Booking Funnel",
     kind: "Landing page + funnel",
     pitch:
@@ -160,6 +157,7 @@ export const projects: Project[] = [
     image: "/projects/kenneth-funnel-demo.webp",
     tags: ["Next.js", "Tailwind", "Quiz"],
     accent: "pink",
+    demo: true,
   },
   {
     name: "Website Clone & Redesign",
@@ -171,6 +169,7 @@ export const projects: Project[] = [
     image: "/projects/kenneth-website-redesign.webp",
     tags: ["Next.js", "SEO", "Redesign"],
     accent: "violet",
+    demo: true,
   },
 ];
 
