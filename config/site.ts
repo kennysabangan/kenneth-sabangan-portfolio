@@ -1,14 +1,13 @@
 /**
  * Single source of truth for the portfolio's content.
- * Edit this file to change links, demos, services, stack and copy.
+ * Edit this file to change links, projects, services, stack and copy.
  */
 
-// Swap this one value to change the profile photo everywhere (hero + Open Graph alt flows).
-// Use a remote URL (add its host to `images.remotePatterns` in next.config.ts)
-// or a local file such as "/images/kenneth.jpg".
+// Swap this one value to change the profile photo.
+// Remote URLs need their host in `images.remotePatterns` (next.config.ts).
 export const PROFILE_PHOTO_URL = "https://github.com/kennysabangan.png";
 
-// Fill this in when the Upwork profile is ready. While empty, the Upwork card is hidden.
+// Fill this in when the Upwork profile is ready. While empty, the Upwork link is hidden.
 export const UPWORK_URL = "";
 
 export const GITHUB_USER = "kennysabangan";
@@ -23,7 +22,7 @@ export const site = {
   url: "https://kenneth-sabangan.vercel.app",
   email: "hello@scalesolving.com",
   description:
-    "Kenneth Sabangan is a full-stack & AI developer and founder of ScaleSolving LLC. He builds custom-coded AI agents, chatbots, workflow automations, websites, booking funnels and production-ready SaaS MVPs with Next.js, TypeScript and Supabase, and integrates AI into existing apps.",
+    "Kenneth Sabangan is a full-stack & AI developer and founder of ScaleSolving LLC. He ships custom-coded AI agents, chatbots, SaaS products and websites with Next.js, TypeScript and Supabase, and integrates AI into existing apps.",
   links: {
     github: `https://github.com/${GITHUB_USER}`,
     fiverr: "https://www.fiverr.com/ksabanga",
@@ -33,139 +32,187 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Demos", href: "#demos" },
-  { label: "Stack", href: "#stack" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "work", href: "#work" },
+  { label: "services", href: "#services" },
+  { label: "stack", href: "#stack" },
+  { label: "process", href: "#process" },
+  { label: "contact", href: "#contact" },
 ] as const;
 
-export type Service = {
-  title: string;
-  pitch: string;
-  points: string[];
-  image: string;
-  imageAlt: string;
-};
+export const stats = [
+  { value: 150, suffix: "+", label: "public repos on GitHub" },
+  { value: 6, suffix: "+", label: "years writing code" },
+  { value: 10, suffix: "", label: "live products & demos below" },
+  { value: 4, suffix: "", label: "ways I help teams ship" },
+] as const;
 
-export const services: Service[] = [
-  {
-    title: "AI agents, chatbots & workflow automation (custom code + APIs)",
-    pitch:
-      "Custom-coded AI agents and chatbots built on the Claude and OpenAI APIs, or AI integrated into your existing app.",
-    points: [
-      "Website and WhatsApp chatbots with human handoff",
-      "Lead qualification, CRM, email and Slack workflows",
-      "MCP tools, webhooks and API integrations",
-    ],
-    image: "/images/service-ai.webp",
-    imageAlt: "Person chatting on a phone in front of a laptop",
-  },
-  {
-    title: "Custom websites, landing pages & booking funnels",
-    pitch:
-      "Fast, custom-coded sites and funnels that turn visitors into booked calls, appointments and sales.",
-    points: [
-      "Landing pages with booking and lead forms",
-      "Multi-step funnels with analytics and tracking",
-      "Redesigns of slow or dated websites",
-    ],
-    image: "/images/service-web.webp",
-    imageAlt: "Team sketching website wireframes on paper next to a laptop",
-  },
-  {
-    title: "SaaS MVPs, dashboards & admin apps",
-    pitch:
-      "Production-ready MVPs on Next.js and Supabase, with the auth, billing and dashboards a real product needs.",
-    points: [
-      "Auth, roles and Stripe billing",
-      "Dashboards, admin panels, tables and charts",
-      "AI features such as insights and summaries",
-    ],
-    image: "/images/service-saas.webp",
-    imageAlt: "Laptop showing an analytics dashboard with charts",
-  },
-  {
-    title: "Fixes, integrations & taking prototypes to production",
-    pitch:
-      "Got a no-code or AI-generated prototype that breaks under real use? I make it stable, secure and production-ready.",
-    points: [
-      "Bug fixes, performance and security cleanup",
-      "Stripe, CRM, calendar and third-party API integrations",
-      "Deployment, monitoring and handover docs",
-    ],
-    image: "/images/service-fixes.webp",
-    imageAlt: "Laptop showing source code on a clean desk",
-  },
-];
-
-export type Demo = {
+export type Project = {
   name: string;
+  kind: string;
   pitch: string;
-  /** Planned live URL (without protocol). */
-  liveUrl: string;
+  /** Live URL without protocol. */
+  live: string;
   /** GitHub repository name under GITHUB_USER. */
   repo: string;
-  /** Screenshot slot: replace with a real screenshot in /public/images when available. */
+  /** Real screenshot of the live site in /public/projects. */
   image: string;
-  imageAlt: string;
   tags: string[];
+  accent: "blue" | "lime" | "pink" | "orange" | "violet";
 };
 
-export const demos: Demo[] = [
+/** Real, deployed projects. Screenshots were captured from the live URLs. */
+export const projects: Project[] = [
   {
-    name: "AI Customer Support Chatbot",
+    name: "OneTapRent",
+    kind: "SaaS product",
     pitch:
-      "A website and WhatsApp chatbot for a sample clinic that answers FAQs, books appointments and hands off to a human when needed.",
-    liveUrl: "kenneth-ai-chatbot.vercel.app",
-    repo: "ai-customer-support-chatbot",
-    image: "/images/demo-chatbot.webp",
-    imageAlt: "Hands typing on a laptop, representing a support chat",
-    tags: ["Claude API", "WhatsApp", "Booking"],
+      "Rent, repairs, leases and tenants for small landlords in one place, with a Claude connector that lets landlords run the business from a chat.",
+    live: "onetaprent.vercel.app",
+    repo: "OneTapRent",
+    image: "/projects/onetaprent.webp",
+    tags: ["Next.js", "Supabase", "MCP", "Claude"],
+    accent: "blue",
+  },
+  {
+    name: "Orbitra SaaS MVP",
+    kind: "SaaS MVP demo",
+    pitch:
+      "Production-ready SaaS starter on Next.js + Supabase: auth, roles, Stripe billing and plain-English AI insights on revenue data.",
+    live: "kenneth-saas-dashboard.vercel.app",
+    repo: "saas-analytics-dashboard",
+    image: "/projects/kenneth-saas-dashboard.webp",
+    tags: ["Supabase", "Stripe", "AI insights"],
+    accent: "violet",
   },
   {
     name: "AI Lead-Qualification Agent",
+    kind: "AI agent",
     pitch:
-      "Scores inbound leads, updates the CRM, drafts emails, books calendar slots and pings Slack, with a human review step before anything is sent.",
-    liveUrl: "kenneth-ai-workflow.vercel.app",
+      "An LLM agent with tool calling that scores every lead, updates the CRM, drafts email, books calendar slots and pings Slack, with human review.",
+    live: "kenneth-ai-workflow.vercel.app",
     repo: "ai-workflow-automation",
-    image: "/images/demo-workflow.webp",
-    imageAlt: "Team working together on laptops around a table",
-    tags: ["AI agent", "CRM", "Slack"],
+    image: "/projects/kenneth-ai-workflow.webp",
+    tags: ["Tool calling", "CRM", "Slack"],
+    accent: "lime",
   },
   {
-    name: "Landing Page & Booking Funnel",
+    name: "AI Support Chatbot",
+    kind: "AI chatbot",
     pitch:
-      "A custom-coded landing page and booking funnel for a fictional fitness studio, built to turn visitors into booked trials.",
-    liveUrl: "kenneth-funnel-demo.vercel.app",
+      "Website + WhatsApp assistant for a fictional HVAC company: answers from a knowledge base, books jobs and hands off to a human.",
+    live: "kenneth-ai-chatbot.vercel.app",
+    repo: "ai-customer-support-chatbot",
+    image: "/projects/kenneth-ai-chatbot.webp",
+    tags: ["Claude", "OpenAI", "WhatsApp"],
+    accent: "orange",
+  },
+  {
+    name: "ReduceTax",
+    kind: "SaaS product",
+    pitch:
+      "Tax-strategy platform for advisors that turns client data into client-ready tax proposals in minutes instead of hours.",
+    live: "reducetax.vercel.app",
+    repo: "ReduceTax",
+    image: "/projects/reducetax.webp",
+    tags: ["Next.js", "TypeScript", "Proposals"],
+    accent: "blue",
+  },
+  {
+    name: "Shelf & Shed",
+    kind: "Mobile + web app",
+    pitch:
+      "The inventory app that answers “do I have it?” for home, garage, truck and job site. Works offline, shares with the household.",
+    live: "shelfandshed.vercel.app",
+    repo: "ShelfAndShed",
+    image: "/projects/shelfandshed.webp",
+    tags: ["iOS app", "Offline-first", "Natural-language search"],
+    accent: "pink",
+  },
+  {
+    name: "UnitFlow",
+    kind: "AI dashboard",
+    pitch:
+      "AI-assisted inventory and listing-readiness dashboard that flags missing prices, photos and mismatched data before units go live.",
+    live: "unitflow.vercel.app",
+    repo: "unitflow",
+    image: "/projects/unitflow.webp",
+    tags: ["Next.js", "AI", "Dashboard"],
+    accent: "lime",
+  },
+  {
+    name: "SwitchTo8",
+    kind: "Product site + tools",
+    pitch:
+      "A guide, toolkit and rent-check calculator for landlords switching their rentals to Section 8, built from real landlord experience.",
+    live: "switchto8.vercel.app",
+    repo: "Section8",
+    image: "/projects/switchto8.webp",
+    tags: ["JavaScript", "Funnels", "Calculator"],
+    accent: "orange",
+  },
+  {
+    name: "Solar Booking Funnel",
+    kind: "Landing page + funnel",
+    pitch:
+      "High-converting landing page with a savings quiz and booking funnel for a fictional solar installer.",
+    live: "kenneth-funnel-demo.vercel.app",
     repo: "landing-page-funnel-build",
-    image: "/images/demo-funnel.webp",
-    imageAlt: "Website design shown on a monitor, tablet and phone",
-    tags: ["Next.js", "Tailwind", "Booking"],
-  },
-  {
-    name: "SaaS MVP Dashboard",
-    pitch:
-      "A production-ready SaaS MVP on Next.js and Supabase with auth, Stripe billing and AI-generated insights on sample data.",
-    liveUrl: "kenneth-saas-dashboard.vercel.app",
-    repo: "saas-analytics-dashboard",
-    image: "/images/demo-dashboard.webp",
-    imageAlt: "Monitor displaying an analytics dashboard with charts",
-    tags: ["Supabase", "Stripe", "AI insights"],
+    image: "/projects/kenneth-funnel-demo.webp",
+    tags: ["Next.js", "Tailwind", "Quiz"],
+    accent: "pink",
   },
   {
     name: "Website Clone & Redesign",
+    kind: "Custom-coded sites",
     pitch:
-      "A dated small-business site rebuilt as a fast, modern, mobile-first experience.",
-    liveUrl: "kenneth-website-redesign.vercel.app",
+      "Pixel-faithful clones and modern redesigns of dated small-business sites, rebuilt in fast, SEO-ready Next.js.",
+    live: "kenneth-website-redesign.vercel.app",
     repo: "website-clone-redesign",
-    image: "/images/demo-redesign.webp",
-    imageAlt: "Website layouts open in a design tool on a large monitor",
-    tags: ["Next.js", "Tailwind", "SEO"],
+    image: "/projects/kenneth-website-redesign.webp",
+    tags: ["Next.js", "SEO", "Redesign"],
+    accent: "violet",
   },
 ];
 
-export const techStack: string[] = [
+/** More public repos, shown as a `git log` style list. */
+export const archive: { repo: string; note: string; lang: string; year: number; live?: string }[] = [
+  { repo: "polymarket-bot", note: "Paper-trading bot with a real-time engine and dashboard", lang: "TypeScript", year: 2026 },
+  { repo: "faceless-youtube", note: "Daily market-brief automation + Remotion video rendering pipeline", lang: "TypeScript", year: 2026 },
+  { repo: "etsy-pod-store", note: "Automated Etsy print-on-demand store with a React dashboard", lang: "JavaScript", year: 2026 },
+  { repo: "polymarket-kalshi-arb", note: "Prediction-market price comparison across Polymarket and Kalshi", lang: "Python", year: 2026 },
+  { repo: "ai-accountability", note: "Atlas: an AI accountability partner for entrepreneurs", lang: "TypeScript", year: 2026 },
+  { repo: "RhythmPass", note: "Discovery platform for dancers: socials, classes and festivals by city", lang: "TypeScript", year: 2026 },
+  { repo: "tictactoe", note: "Tic-tac-toe with an unbeatable Minimax AI (Vite + React + TS)", lang: "TypeScript", year: 2023, live: "kennysabangan.github.io/tictactoe" },
+  { repo: "wordle", note: "Wordle rebuilt from scratch in Vue", lang: "Vue", year: 2023, live: "kennysabangan.github.io/wordle" },
+  { repo: "sorting-visualizer", note: "Animated sorting-algorithm visualizer", lang: "TypeScript", year: 2024 },
+  { repo: "discord-clone", note: "Real-time chat app modeled on Discord", lang: "TypeScript", year: 2023 },
+  { repo: "CS50-AI", note: "Harvard CS50 AI projects: search, minimax, ML and NLP in Python", lang: "Python", year: 2023 },
+];
+
+export const services = [
+  {
+    title: "AI agents, chatbots & workflow automation",
+    sub: "custom code + APIs",
+    body: "Agents with tool calling, website + WhatsApp chatbots, CRM/email/calendar/Slack workflows, MCP servers. Or AI integrated into your existing app.",
+  },
+  {
+    title: "Custom websites, landing pages & booking funnels",
+    sub: "custom-coded, not templates",
+    body: "Fast Next.js sites, quizzes and booking flows built to convert, with analytics, SEO and forms wired up.",
+  },
+  {
+    title: "SaaS MVPs, dashboards & admin apps",
+    sub: "production-ready from day one",
+    body: "Next.js + Supabase with auth, roles, Stripe billing, admin panels, charts and AI features your users will actually use.",
+  },
+  {
+    title: "Fixes, integrations & prototypes to production",
+    sub: "rescue + harden",
+    body: "Take a no-code or AI-generated prototype and make it stable, secure and deployable. Stripe, CRM, calendar and webhook integrations.",
+  },
+] as const;
+
+export const techStack = [
   "Next.js",
   "React",
   "TypeScript",
@@ -176,26 +223,19 @@ export const techStack: string[] = [
   "OpenAI API",
   "MCP",
   "Stripe",
-  "REST APIs/webhooks",
-];
+  "REST APIs",
+  "Webhooks",
+  "Tailwind",
+  "PostgreSQL",
+  "Python",
+  "Three.js",
+] as const;
 
 export const processSteps = [
-  {
-    title: "Discovery",
-    body: "A short call to understand your goals, current tools and what success looks like. You get a clear scope, timeline and fixed quote.",
-  },
-  {
-    title: "Build",
-    body: "I build in small milestones with a live preview link, so you can click through progress and give feedback early.",
-  },
-  {
-    title: "Launch",
-    body: "Testing on real devices, deployment to your domain, analytics set up, and a walkthrough of everything that was built.",
-  },
-  {
-    title: "Support",
-    body: "Post-launch fixes, tweaks and new features when you need them, plus clean code and docs your team can own.",
-  },
+  { cmd: "discover", title: "Discovery", body: "A short call on goals, current tools and what done looks like. You get scope, timeline and a fixed quote." },
+  { cmd: "build", title: "Build", body: "Small milestones on a live preview URL, so you click through real progress every few days." },
+  { cmd: "deploy", title: "Launch", body: "Tested on real devices, deployed to your domain, analytics on, and a walkthrough of everything shipped." },
+  { cmd: "support", title: "Support", body: "Fixes, tweaks and new features after launch, plus clean code and docs your team can own." },
 ] as const;
 
 export const githubRepoUrl = (repo: string) => `https://github.com/${GITHUB_USER}/${repo}`;

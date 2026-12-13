@@ -16,7 +16,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "linear-gradient(135deg, #ffffff 0%, #eef2ff 100%)",
+          background: "#f4f1ea",
           color: "#0b1220",
           fontFamily: "sans-serif",
         }}
@@ -27,8 +27,9 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#0b1220",
-              color: "#fff",
+              background: "#c8ff2e",
+              color: "#0a0a0a",
+              border: "3px solid #0a0a0a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -41,20 +42,26 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 28, color: "#475569" }}>{site.url.replace("https://", "")}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -3 }}>{site.name}</div>
+          <div style={{ fontSize: 104, fontWeight: 800, letterSpacing: -4 }}>{site.name}</div>
           <div style={{ fontSize: 38, marginTop: 16, color: "#0b1220" }}>{site.role}</div>
           <div style={{ fontSize: 32, marginTop: 8, color: "#475569" }}>{`Founder of ${site.company}`}</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 26 }}>
-          {["AI agents", "Chatbots", "Websites & funnels", "SaaS MVPs"].map((t) => (
+          {[
+            ["AI agents", "#2b4cff", "#fff"],
+            ["Chatbots", "#c8ff2e", "#0a0a0a"],
+            ["SaaS MVPs", "#ff4fa3", "#fff"],
+            ["Websites", "#ff7a1a", "#0a0a0a"],
+          ].map(([t, bg, fg]) => (
             <div
               key={t}
               style={{
                 display: "flex",
                 padding: "10px 22px",
                 borderRadius: 999,
-                background: "#2453ff",
-                color: "#fff",
+                border: "3px solid #0a0a0a",
+                background: bg,
+                color: fg,
               }}
             >
               {t}

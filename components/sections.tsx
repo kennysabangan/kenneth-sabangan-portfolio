@@ -1,262 +1,506 @@
 import Image from "next/image";
 import {
   PROFILE_PHOTO_URL,
-  demos,
+  archive,
   githubRepoUrl,
   navLinks,
   processSteps,
+  projects,
   services,
   site,
+  stats,
   techStack,
+  type Project,
 } from "@/config/site";
 import {
-  ArrowIcon,
-  Button,
-  CheckIcon,
-  CodeIcon,
-  Container,
-  ExternalIcon,
-  SectionHeading,
-} from "./ui";
+  CopyEmail,
+  CountUp,
+  HeroScene,
+  LetterReveal,
+  Magnetic,
+  Reveal,
+  Scramble,
+  StackGlobe,
+  Terminal,
+  Tilt,
+} from "./fx";
+
+const ACCENT: Record<Project["accent"], string> = {
+  blue: "bg-blue text-white",
+  lime: "bg-lime text-ink",
+  pink: "bg-pink text-white",
+  orange: "bg-orange text-ink",
+  violet: "bg-violet text-white",
+};
+
+const SHADOW: Record<Project["accent"], string> = {
+  blue: "shadow-[8px_8px_0_0_#2b4cff]",
+  lime: "shadow-[8px_8px_0_0_#c8ff2e]",
+  pink: "shadow-[8px_8px_0_0_#ff4fa3]",
+  orange: "shadow-[8px_8px_0_0_#ff7a1a]",
+  violet: "shadow-[8px_8px_0_0_#7c5cff]",
+};
+
+function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
+}
+
+function Btn({
+  href,
+  children,
+  variant = "primary",
+  external,
+  label,
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: "primary" | "lime" | "ghost";
+  external?: boolean;
+  label?: string;
+}) {
+  const v = {
+    primary: "bg-ink text-white shadow-[5px_5px_0_0_#c8ff2e]",
+    lime: "bg-lime text-ink shadow-[5px_5px_0_0_#0a0a0a]",
+    ghost: "bg-white text-ink shadow-[5px_5px_0_0_#0a0a0a]",
+  }[variant];
+  return (
+    <Magnetic>
+      <a
+        href={href}
+        aria-label={label}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 font-mono text-sm font-bold whitespace-nowrap transition-[transform,box-shadow] duration-200 hover:-translate-y-1 active:translate-y-0 active:shadow-none ${v}`}
+      >
+        {children}
+      </a>
+    </Magnetic>
+  );
+}
+
+function SectionTitle({ index, title, sub }: { index: string; title: React.ReactNode; sub?: string }) {
+  return (
+    <Reveal>
+      <p className="font-mono text-sm font-bold text-blue">
+        <span className="text-ink/40">{"//"}</span> {index}
+      </p>
+      <h2 className="mt-3 text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] font-black tracking-tighter text-balance text-ink uppercase">
+        {title}
+      </h2>
+      {sub ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">{sub}</p> : null}
+    </Reveal>
+  );
+}
+
+/* ---------------- Header ---------------- */
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <a href="#top" className="flex min-w-0 items-center gap-2.5 font-semibold tracking-tight text-ink">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-xs font-bold text-white">
-            KS
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full border-2 border-ink bg-paper/85 pr-2 pl-4 shadow-[4px_4px_0_0_#0a0a0a] backdrop-blur-md">
+        <a href="#top" className="flex min-w-0 items-center gap-2 font-mono text-sm font-bold text-ink">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime text-xs ring-2 ring-ink">KS</span>
+          <span className="truncate">
+            ~/kenneth<span className="hidden sm:inline">-sabangan</span>
           </span>
-          <span className="truncate">{site.name}</span>
         </a>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {navLinks.map((l) => (
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((l, i) => (
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-soft hover:text-ink"
+              className="rounded-full px-3 py-2 font-mono text-sm text-ink transition-colors hover:bg-ink hover:text-lime"
             >
-              {l.label}
+              <span className="text-blue">0{i + 1}.</span>
+              <Scramble text={l.label} />
             </a>
           ))}
         </nav>
-        <Button href="#hire" className="shrink-0 px-4">
-          Hire me
-        </Button>
-      </Container>
+        <a
+          href="#contact"
+          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-4 font-mono text-sm font-bold text-lime transition-transform hover:scale-105"
+        >
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-75" />
+            <span className="relative inline-flex size-2 rounded-full bg-lime" />
+          </span>
+          hire me
+        </a>
+      </div>
     </header>
   );
 }
 
+/* ---------------- Hero ---------------- */
+
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-x-clip">
+    <section id="top" className="bg-grid relative overflow-clip pt-28 pb-16 sm:pt-32 md:pb-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(60%_60%_at_70%_0%,#eef2ff_0%,rgba(255,255,255,0)_70%)]"
+        className="pointer-events-none absolute -top-40 right-0 size-[36rem] rounded-full bg-[radial-gradient(circle,#c8ff2e_0%,transparent_65%)] opacity-50 blur-3xl"
       />
-      <Container className="relative grid items-center gap-12 pt-12 pb-20 sm:pt-16 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:pt-24 md:pb-28">
-        <div className="min-w-0">
-          <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-muted shadow-sm sm:text-sm">
-            <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-            <span className="truncate">Available for new projects</span>
-          </p>
-          <h1 className="mt-6 font-semibold tracking-tight text-ink">
-            <span className="block text-[2.6rem] leading-[1.05] sm:text-6xl md:text-[3.25rem] lg:text-[4rem]">
-              {site.name}
-              <span className="sr-only">,</span>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 size-[30rem] rounded-full bg-[radial-gradient(circle,#ff4fa3_0%,transparent_65%)] opacity-25 blur-3xl"
+      />
+      <Container className="relative">
+        <Reveal y={20}>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold sm:text-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1.5">
+              <span className="size-2 rounded-full bg-[#28c840]" /> available for work
             </span>
-            <span className="mt-3 block text-2xl leading-tight text-brand sm:text-3xl md:text-[2.1rem]">
-              {site.role}
-            </span>
-          </h1>
-          <p className="mt-4 text-base font-medium text-pretty text-muted sm:text-lg">
-            Founder of {site.company} &middot;{" "}
-            <span className="whitespace-nowrap">{site.yearsCoding}</span>
-          </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted">
-            I build{" "}
-            <em className="font-display text-[1.2em] text-ink italic">custom-coded AI agents</em>, chatbots, websites
-            and SaaS MVPs, or integrate AI into your existing app, and ship them production-ready.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href="#hire">
-              Hire me for your project <ArrowIcon />
-            </Button>
-            <Button href="#demos" variant="secondary">
-              See live demos
-            </Button>
+            <span className="rounded-full border-2 border-ink bg-lime px-3 py-1.5">est. {site.codingSince}</span>
+            <span className="rounded-full border-2 border-ink bg-pink px-3 py-1.5 text-white">founder @ {site.company}</span>
           </div>
-          <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
-            {[
-              ["6+", "years coding"],
-              ["5", "demo projects"],
-              ["4", "core services"],
-            ].map(([value, label]) => (
-              <div key={label} className="min-w-0">
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{value}</dd>
-                <dd className="mt-1 text-xs leading-snug text-muted sm:text-sm">{label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        </Reveal>
 
-        <div className="relative mx-auto w-full max-w-[20rem] sm:max-w-sm md:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-soft shadow-2xl shadow-slate-900/10">
-            <Image
-              src={PROFILE_PHOTO_URL}
-              alt={`Portrait of ${site.name}`}
-              fill
-              priority
-              sizes="(min-width: 768px) 40vw, 90vw"
-              className="object-cover"
-              unoptimized
-            />
-            <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/60 bg-white/90 p-4 shadow-lg backdrop-blur sm:inset-x-4 sm:bottom-4">
-              <p className="text-sm font-semibold text-ink">{site.yearsCoding}</p>
-              <p className="mt-0.5 text-xs leading-snug text-muted sm:text-sm">
-                Building for the web since {site.codingSince}
+        <h1 className="mt-6 font-black tracking-tighter text-ink uppercase">
+          <span className="block overflow-hidden text-[clamp(3.2rem,13.5vw,12rem)] leading-[0.85]">
+            <LetterReveal text="Kenneth" />
+          </span>
+          <span className="block overflow-hidden text-[clamp(3.2rem,13.5vw,12rem)] leading-[0.95]">
+            <LetterReveal text="Sabangan" delay={0.25} className="text-outline" />
+            <span className="sr-only">,</span>
+          </span>
+          <span className="mt-4 block text-[clamp(1.6rem,4.4vw,3.6rem)] leading-none normal-case">
+            <span className="animate-gradient bg-[linear-gradient(90deg,#2b4cff,#7c5cff,#ff4fa3,#ff7a1a,#2b4cff)] bg-clip-text text-transparent">
+              Full-Stack &amp; AI Developer
+            </span>
+          </span>
+        </h1>
+
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
+          <div className="order-2 min-w-0 lg:order-1">
+            <Reveal delay={0.4}>
+              <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-xl">
+                I ship{" "}
+                <em className="font-display text-[1.25em] text-ink">custom-coded AI agents</em>, chatbots, SaaS products
+                and websites, or integrate AI into your existing app. Production-ready, not prototypes.
               </p>
+            </Reveal>
+            <Reveal delay={0.55}>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Btn href="#work">see the work ↓</Btn>
+                <Btn href="#contact" variant="lime">
+                  start a project →
+                </Btn>
+              </div>
+            </Reveal>
+            <Reveal delay={0.7} className="mt-10">
+              <Terminal />
+            </Reveal>
+          </div>
+
+          <div className="relative order-1 h-[340px] min-w-0 sm:h-[440px] lg:order-2 lg:h-[560px]">
+            <HeroScene />
+            <div className="pointer-events-none absolute right-2 bottom-2 sm:right-6 sm:bottom-6">
+              <div className="relative size-28 sm:size-36">
+                <svg viewBox="0 0 200 200" className="animate-spin-slow absolute inset-0 size-full" aria-hidden="true">
+                  <defs>
+                    <path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+                  </defs>
+                  <text className="fill-ink font-mono text-[17px] font-bold tracking-[0.2em] uppercase">
+                    <textPath href="#circle">full-stack • ai • automation • saas •</textPath>
+                  </text>
+                </svg>
+                <div className="absolute inset-[22%] overflow-hidden rounded-full border-2 border-ink bg-white">
+                  <Image
+                    src={PROFILE_PHOTO_URL}
+                    alt={`Portrait of ${site.name}`}
+                    fill
+                    sizes="100px"
+                    className="object-cover"
+                    unoptimized
+                    priority
+                  />
+                </div>
+              </div>
             </div>
+            <span className="absolute top-3 left-3 rotate-[-6deg] rounded-md border-2 border-ink bg-white px-2 py-1 font-mono text-[11px] font-bold shadow-[3px_3px_0_0_#0a0a0a] sm:text-xs">
+              {"<drag your mouse />"}
+            </span>
           </div>
         </div>
       </Container>
     </section>
   );
 }
+
+/* ---------------- Marquee ---------------- */
+
+export function MarqueeBand() {
+  const row = [...techStack, ...techStack];
+  return (
+    <section aria-label="Tech I ship with" className="relative overflow-clip py-10">
+      <div className="-rotate-2 border-y-2 border-ink bg-lime py-3">
+        <div className="animate-marquee flex w-max gap-8 font-mono text-xl font-black whitespace-nowrap text-ink uppercase sm:text-2xl">
+          {row.map((t, i) => (
+            <span key={i} className="flex items-center gap-8">
+              {t} <span className="text-blue">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="mt-1 rotate-1 border-y-2 border-ink bg-ink py-3">
+        <div className="animate-marquee-reverse flex w-max gap-8 font-mono text-xl font-black whitespace-nowrap text-white uppercase sm:text-2xl">
+          {["ai agents", "chatbots", "saas mvps", "automations", "landing pages", "integrations", "ai agents", "chatbots", "saas mvps", "automations", "landing pages", "integrations"].map((t, i) => (
+            <span key={i} className="flex items-center gap-8">
+              {t} <span className="text-pink">●</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Stats ---------------- */
+
+export function Stats() {
+  const colors = ["bg-blue text-white", "bg-pink text-white", "bg-lime text-ink", "bg-orange text-ink"];
+  return (
+    <section className="pb-8">
+      <Container className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <Reveal key={s.label} delay={i * 0.08}>
+            <div
+              className={`h-full rounded-3xl border-2 border-ink p-5 shadow-[6px_6px_0_0_#0a0a0a] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-[-1.5deg] sm:p-7 ${colors[i]}`}
+            >
+              <p className="text-[clamp(2.4rem,6vw,4.5rem)] leading-none font-black tracking-tighter">
+                <CountUp to={s.value} suffix={s.suffix} />
+              </p>
+              <p className="mt-2 font-mono text-xs font-bold sm:text-sm">{s.label}</p>
+            </div>
+          </Reveal>
+        ))}
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- Work ---------------- */
+
+function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
+  return (
+    <Tilt className={`group h-full rounded-3xl border-2 border-ink bg-white ${SHADOW[p.accent]}`}>
+      <article className="flex h-full flex-col overflow-hidden rounded-[1.4rem]">
+        <div className="flex items-center gap-2 border-b-2 border-ink bg-paper px-4 py-2.5">
+          <span className="size-3 shrink-0 rounded-full border border-ink bg-[#ff5f57]" />
+          <span className="size-3 shrink-0 rounded-full border border-ink bg-[#febc2e]" />
+          <span className="size-3 shrink-0 rounded-full border border-ink bg-[#28c840]" />
+          <span className="ml-2 min-w-0 truncate rounded-full bg-white px-3 py-0.5 font-mono text-xs text-muted ring-1 ring-ink/15">
+            https://{p.live}
+          </span>
+        </div>
+        <a
+          href={`https://${p.live}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${p.name} live`}
+          className={`relative block overflow-hidden border-b-2 border-ink bg-paper ${big ? "aspect-[16/9]" : "aspect-[16/10]"}`}
+        >
+          <Image
+            src={p.image}
+            alt={`Screenshot of ${p.name}`}
+            fill
+            sizes={big ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          />
+          <span className="absolute top-3 right-3 grid size-12 translate-y-2 scale-75 place-items-center rounded-full border-2 border-ink bg-lime font-black opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100">
+            ↗
+          </span>
+        </a>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`rounded-full border-2 border-ink px-3 py-0.5 font-mono text-xs font-bold ${ACCENT[p.accent]}`}>
+              {p.kind}
+            </span>
+          </div>
+          <h3 className={`mt-3 leading-tight font-black tracking-tight text-ink ${big ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
+            {p.name}
+          </h3>
+          <p className="mt-2 flex-1 leading-relaxed text-muted">{p.pitch}</p>
+          <p className="mt-4 font-mono text-xs text-ink/70">
+            {p.tags.map((t) => (
+              <span key={t} className="mr-3 inline-block">
+                #{t.toLowerCase().replace(/\s+/g, "-")}
+              </span>
+            ))}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={`https://${p.live}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-ink bg-ink px-4 font-mono text-sm font-bold text-white transition-colors hover:bg-blue"
+            >
+              live ↗
+            </a>
+            <a
+              href={githubRepoUrl(p.repo)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${p.name} source code on GitHub`}
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-4 font-mono text-sm font-bold text-ink transition-colors hover:bg-lime"
+            >
+              {"</> code"}
+            </a>
+          </div>
+        </div>
+      </article>
+    </Tilt>
+  );
+}
+
+export function Work() {
+  const [first, second, ...rest] = projects;
+  return (
+    <section id="work" className="py-20 md:py-28">
+      <Container>
+        <SectionTitle
+          index="01. selected_work"
+          title={
+            <>
+              Real things,{" "}
+              <span className="inline-block -rotate-2 rounded-xl border-2 border-ink bg-lime px-3 shadow-[5px_5px_0_0_#0a0a0a]">shipped</span>{" "}
+              &amp; live
+            </>
+          }
+          sub="Every card is a deployed project with a real screenshot. Click through, break things, read the code."
+        />
+        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="min-w-0 sm:col-span-2">
+            <ProjectCard p={first} big />
+          </Reveal>
+          <Reveal delay={0.1} className="min-w-0">
+            <ProjectCard p={second} />
+          </Reveal>
+          {rest.map((p, i) => (
+            <Reveal key={p.repo} delay={(i % 3) * 0.08} className="min-w-0">
+              <ProjectCard p={p} />
+            </Reveal>
+          ))}
+          <Reveal delay={0.16} className="min-w-0">
+            <a
+              href="#contact"
+              className="group flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-3xl border-2 border-dashed border-ink bg-[linear-gradient(135deg,#c8ff2e,#7c5cff,#ff4fa3)] p-6 text-ink shadow-[8px_8px_0_0_#0a0a0a] transition-transform duration-300 hover:-rotate-1 animate-gradient"
+            >
+              <span className="font-mono text-sm font-bold">{"// next up"}</span>
+              <span className="text-4xl leading-[0.95] font-black tracking-tighter uppercase sm:text-5xl">
+                Your project <span className="inline-block transition-transform duration-300 group-hover:translate-x-2">→</span>
+              </span>
+              <span className="font-mono text-sm font-bold">slot open · let&apos;s ship it</span>
+            </a>
+          </Reveal>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- Archive ---------------- */
+
+const LANG_COLOR: Record<string, string> = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
+  Python: "#3572A5",
+  Vue: "#41b883",
+};
+
+export function Archive() {
+  return (
+    <section aria-labelledby="archive-title" className="pb-20 md:pb-28">
+      <Container>
+        <Reveal>
+          <div className="overflow-hidden rounded-3xl border-2 border-ink bg-ink text-white shadow-[8px_8px_0_0_#7c5cff]">
+            <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+              <span className="size-3 rounded-full bg-[#ff5f57]" />
+              <span className="size-3 rounded-full bg-[#febc2e]" />
+              <span className="size-3 rounded-full bg-[#28c840]" />
+              <h3 id="archive-title" className="ml-2 truncate font-mono text-sm text-white/60">
+                ~/github/{site.links.github.split("/").pop()} — more side quests
+              </h3>
+            </div>
+            <div className="p-4 font-mono text-sm sm:p-6">
+              <p className="mb-4 text-white/60">
+                <span className="text-lime">➜</span> ls ./experiments --sort=fun
+              </p>
+              <ul className="divide-y divide-white/10">
+                {archive.map((a) => (
+                  <li key={a.repo}>
+                    <a
+                      href={a.live ? `https://${a.live}` : githubRepoUrl(a.repo)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 rounded-lg px-2 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-lime hover:text-ink sm:grid-cols-[3.5rem_14rem_1fr_7rem_auto]"
+                    >
+                      <span className="text-white/40 group-hover:text-ink/60">{a.year}</span>
+                      <span className="min-w-0 truncate font-bold text-lime group-hover:text-ink">{a.repo}</span>
+                      <span className="col-span-3 row-start-2 text-white/70 group-hover:text-ink sm:col-span-1 sm:row-start-auto">
+                        {a.note}
+                      </span>
+                      <span className="hidden items-center gap-2 text-xs text-white/60 group-hover:text-ink sm:flex">
+                        <span className="size-2.5 rounded-full" style={{ background: LANG_COLOR[a.lang] ?? "#999" }} />
+                        {a.lang}
+                      </span>
+                      <span className="col-start-3 row-start-1 text-white/50 group-hover:text-ink sm:col-start-auto sm:row-start-auto">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={site.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-lime px-5 font-bold text-ink transition-transform hover:scale-105"
+              >
+                see all 150+ repos on GitHub ↗
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- Services ---------------- */
 
 export function Services() {
+  const fills = ["bg-blue", "bg-pink", "bg-lime", "bg-orange"];
+  const hoverText = ["group-hover:text-white", "group-hover:text-white", "group-hover:text-ink", "group-hover:text-ink"];
   return (
-    <section id="services" className="bg-soft py-20 md:py-28">
+    <section id="services" className="bg-dots border-y-2 border-ink bg-white py-20 md:py-28">
       <Container>
-        <SectionHeading
-          eyebrow="Services"
-          title="What I can build for your business"
-          intro="Custom code and real APIs, not templates. Every project ships production-ready, with a live preview link and a clear fixed scope."
+        <SectionTitle
+          index="02. services"
+          title={
+            <>
+              What I build <span className="font-display font-normal normal-case italic">for you</span>
+            </>
+          }
+          sub="Custom code and real APIs, not templates. Fixed scope, live preview link, production-ready on launch."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {services.map((s) => (
-            <article
-              key={s.title}
-              className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm"
-            >
-              <div className="relative aspect-[16/10]">
-                <Image
-                  src={s.image}
-                  alt={s.imageAlt}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl leading-snug font-semibold tracking-tight text-balance text-ink">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{s.pitch}</p>
-                <ul className="mt-5 space-y-2.5 text-sm text-ink">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex gap-2.5">
-                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-brand" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function Demos() {
-  return (
-    <section id="demos" className="py-20 md:py-28">
-      <Container>
-        <SectionHeading
-          eyebrow="Featured demos"
-          title="Production-ready demos you can click through"
-          intro="Each project uses fictional sample businesses and data, so you can try the real thing before we talk."
-        />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {demos.map((d) => (
-            <article
-              key={d.repo}
-              className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition-shadow hover:shadow-xl hover:shadow-slate-900/5"
-            >
-              {/* Screenshot slot: swap `image` in config/site.ts for a real screenshot */}
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-soft">
-                <Image
-                  src={d.image}
-                  alt={d.imageAlt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-wrap gap-1.5">
-                  {d.tags.map((t) => (
-                    <span key={t} className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-dark">
-                      {t}
-                    </span>
-                  ))}
+        <ul className="mt-14 border-t-2 border-ink">
+          {services.map((s, i) => (
+            <li key={s.title}>
+              <Reveal y={24}>
+                <div className="group relative overflow-hidden border-b-2 border-ink">
+                  <div
+                    className={`absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 ${fills[i]}`}
+                  />
+                  <div className={`relative grid gap-3 py-8 transition-colors duration-300 md:grid-cols-[7rem_1fr_1fr] md:items-center md:gap-8 md:py-10 ${hoverText[i]}`}>
+                    <span className="text-outline text-6xl leading-none font-black md:text-7xl">0{i + 1}</span>
+                    <div className="min-w-0">
+                      <h3 className="text-2xl leading-tight font-black tracking-tight text-balance sm:text-3xl">{s.title}</h3>
+                      <p className="mt-2 font-mono text-sm font-bold opacity-70">[{s.sub}]</p>
+                    </div>
+                    <p className="text-base leading-relaxed opacity-80 md:text-lg">{s.body}</p>
+                  </div>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold tracking-tight text-ink">{d.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{d.pitch}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <Button href={`https://${d.liveUrl}`} external className="flex-1" ariaLabel={`Live demo of ${d.name}`}>
-                    Live demo <ExternalIcon />
-                  </Button>
-                  <Button
-                    href={githubRepoUrl(d.repo)}
-                    external
-                    variant="secondary"
-                    className="flex-1"
-                    ariaLabel={`Source code for ${d.name} on GitHub`}
-                  >
-                    <CodeIcon /> Code
-                  </Button>
-                </div>
-              </div>
-            </article>
-          ))}
-          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-dashed border-slate-300 bg-soft p-6 sm:col-span-2 lg:col-span-1">
-            <div>
-              <h3 className="text-lg font-semibold tracking-tight text-ink">Need something custom?</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                These demos are starting points. Tell me about your workflow and I&apos;ll scope a build around it.
-              </p>
-            </div>
-            <div className="mt-6">
-              <Button href="#contact" variant="secondary">
-                Start a conversation <ArrowIcon />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function Stack() {
-  return (
-    <section id="stack" className="border-y border-line bg-soft py-20 md:py-28">
-      <Container>
-        <SectionHeading
-          eyebrow="Tech stack"
-          title="Modern, production-ready tools"
-          intro="A proven stack for custom-coded apps and AI integrations that are fast, secure and easy for your team to maintain."
-        />
-        <ul className="mt-10 flex flex-wrap gap-2.5">
-          {techStack.map((t) => (
-            <li
-              key={t}
-              className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink shadow-sm sm:text-base"
-            >
-              {t}
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -265,32 +509,66 @@ export function Stack() {
   );
 }
 
-export function Process() {
+/* ---------------- Stack ---------------- */
+
+export function Stack() {
   return (
-    <section id="process" className="py-20 md:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <section id="stack" className="relative overflow-clip py-20 md:py-28">
+      <Container className="grid items-center gap-12 lg:grid-cols-2">
         <div className="min-w-0">
-          <SectionHeading
-            eyebrow="Process"
-            title="A simple, transparent way to work"
-            intro="You always know what's being built, when it ships and what it costs."
+          <SectionTitle
+            index="03. stack"
+            title={
+              <>
+                Tools of <span className="text-blue">the trade</span>
+              </>
+            }
+            sub="Next.js, React, TypeScript, Supabase, Node, Vercel, Claude API, OpenAI API, MCP, Stripe, REST APIs and webhooks. Move your mouse over the globe to spin it."
           />
-          <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-3xl border border-line lg:block">
-            <Image
-              src="/images/workspace.webp"
-              alt="Developer desk with a laptop showing code"
-              fill
-              sizes="40vw"
-              className="object-cover"
-            />
-          </div>
+          <Reveal delay={0.2}>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {techStack.slice(0, 11).map((t) => (
+                <span
+                  key={t}
+                  className="rounded-lg border-2 border-ink bg-white px-3 py-1.5 font-mono text-sm font-bold transition-transform hover:-translate-y-1 hover:rotate-[-3deg] hover:bg-lime"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </Reveal>
         </div>
-        <ol className="grid min-w-0 gap-4 sm:grid-cols-2">
+        <Reveal delay={0.15} className="min-w-0">
+          <StackGlobe items={techStack} />
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- Process ---------------- */
+
+export function Process() {
+  const colors = ["bg-lime", "bg-pink text-white", "bg-blue text-white", "bg-orange"];
+  return (
+    <section id="process" className="bg-grid border-y-2 border-ink py-20 md:py-28">
+      <Container>
+        <SectionTitle index="04. process" title={<>How we ship it</>} sub="Four commands. No black boxes, no surprise invoices." />
+        <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, i) => (
-            <li key={step.title} className="min-w-0 rounded-3xl border border-line bg-white p-6 shadow-sm">
-              <span className="font-mono text-sm font-medium text-brand">0{i + 1}</span>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+            <li key={step.cmd} className="min-w-0">
+              <Reveal delay={i * 0.1} className="h-full">
+                <div
+                  className={`h-full rounded-3xl border-2 border-ink p-6 shadow-[6px_6px_0_0_#0a0a0a] transition-transform duration-300 hover:-translate-y-2 ${
+                    i % 2 ? "lg:mt-10" : ""
+                  } ${colors[i]}`}
+                >
+                  <p className="font-mono text-sm font-bold">$ npm run {step.cmd}</p>
+                  <p className="mt-6 text-5xl font-black">0{i + 1}</p>
+                  <h3 className="mt-2 text-2xl font-black tracking-tight">{step.title}</h3>
+                  <p className="mt-2 leading-relaxed opacity-85">{step.body}</p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -299,114 +577,60 @@ export function Process() {
   );
 }
 
-function PlatformCard({
-  name,
-  blurb,
-  href,
-  cta,
-}: {
-  name: string;
-  blurb: string;
-  href: string;
-  cta: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex min-w-0 flex-col justify-between rounded-3xl border border-white/15 bg-white/[0.06] p-6 transition-colors hover:border-white/30 hover:bg-white/10"
-    >
-      <div>
-        <h3 className="text-lg font-semibold text-white">{name}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-300">{blurb}</p>
-      </div>
-      <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
-        {cta}
-        <ArrowIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-      </span>
-    </a>
-  );
-}
-
-export function Hire() {
-  const platforms = [
-    {
-      name: "Fiverr",
-      blurb: "Fixed-price packages for chatbots, automations, websites and dashboards.",
-      href: site.links.fiverr,
-      cta: "View Fiverr gigs",
-    },
-    {
-      name: "Upwork",
-      blurb: "Hourly or milestone contracts with Upwork's payment protection.",
-      href: site.links.upwork,
-      cta: "Hire on Upwork",
-    },
-    {
-      name: "LinkedIn",
-      blurb: "Connect, check my background and send a message directly.",
-      href: site.links.linkedin,
-      cta: "Connect on LinkedIn",
-    },
-  ].filter((p) => p.href);
-
-  return (
-    <section id="hire" className="px-3 sm:px-5">
-      <div className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[2rem] bg-ink">
-        <Image
-          src="/images/hire.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-15"
-        />
-        <Container className="relative py-16 md:py-24">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold tracking-wide text-blue-300 uppercase">Hire me</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
-              Ready to automate the busywork and grow faster?
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-pretty text-slate-300">
-              Work with me on the platform you already trust. Same quality, clear communication and on-time delivery
-              wherever you hire.
-            </p>
-          </div>
-          <div className={`mt-10 grid gap-4 ${platforms.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-            {platforms.map((p) => (
-              <PlatformCard key={p.name} {...p} />
-            ))}
-          </div>
-        </Container>
-      </div>
-    </section>
-  );
-}
+/* ---------------- Contact ---------------- */
 
 export function Contact() {
+  const platforms = [
+    { name: "Fiverr", href: site.links.fiverr },
+    { name: "Upwork", href: site.links.upwork },
+    { name: "LinkedIn", href: site.links.linkedin },
+    { name: "GitHub", href: site.links.github },
+  ].filter((p) => p.href);
   return (
-    <section id="contact" className="py-20 md:py-28">
+    <section id="contact" className="relative overflow-clip py-20 md:py-28">
       <Container>
-        <div className="grid gap-10 rounded-[2rem] border border-line bg-soft p-6 sm:p-10 md:grid-cols-[1.2fr_0.8fr] md:items-center md:p-14">
-          <div className="min-w-0">
-            <SectionHeading
-              eyebrow="Contact"
-              title="Tell me about your project"
-              intro="Share what you want to build or automate, your timeline and budget range. I'll reply with questions and next steps."
-            />
-          </div>
-          <div className="min-w-0 rounded-3xl border border-line bg-white p-6 shadow-sm">
-            <p className="text-sm font-medium text-muted">Email</p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-1 block text-lg font-semibold break-all text-ink underline decoration-line underline-offset-4 hover:decoration-brand sm:text-xl"
-            >
-              {site.email}
-            </a>
-            <Button href={`mailto:${site.email}?subject=Project%20inquiry`} className="mt-6 w-full">
-              Email me about a project <ArrowIcon />
-            </Button>
-            <p className="mt-4 text-center text-xs text-muted">Prefer a platform? See the options above.</p>
+        <div className="relative overflow-hidden rounded-[2.5rem] border-2 border-ink bg-ink p-6 text-white shadow-[10px_10px_0_0_#ff4fa3] sm:p-10 md:p-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="relative z-10 min-w-0">
+              <p className="font-mono text-sm font-bold text-lime">{"//"} 05. contact</p>
+              <h2 className="mt-4 text-[clamp(2.6rem,8vw,6.5rem)] leading-[0.9] font-black tracking-tighter uppercase">
+                Let&apos;s build <span className="text-lime">something</span>{" "}
+                <span className="font-display font-normal normal-case italic">loud.</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+                Tell me what you want to build, automate or fix. Timeline and budget range help. I&apos;ll reply with
+                questions and next steps.
+              </p>
+              <a
+                href={`mailto:${site.email}?subject=Project%20inquiry`}
+                className="mt-8 block font-mono text-[clamp(1.1rem,3.4vw,2rem)] font-bold break-all text-white underline decoration-lime decoration-4 underline-offset-8 transition-colors hover:text-lime"
+              >
+                {site.email}
+              </a>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Btn href={`mailto:${site.email}?subject=Project%20inquiry`} variant="lime">
+                  email me →
+                </Btn>
+                <CopyEmail email={site.email} />
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {platforms.map((p) => (
+                  <a
+                    key={p.name}
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white/30 px-5 font-mono text-sm font-bold transition-all hover:-translate-y-0.5 hover:border-lime hover:bg-lime hover:text-ink"
+                  >
+                    {p.name} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="relative h-[300px] min-w-0 sm:h-[380px] lg:h-[460px]">
+              <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle,rgba(200,255,46,0.25),transparent_65%)]" />
+              <HeroScene compact />
+            </div>
           </div>
         </div>
       </Container>
@@ -414,12 +638,14 @@ export function Contact() {
   );
 }
 
+/* ---------------- Footer ---------------- */
+
 export function Footer() {
   return (
-    <footer className="border-t border-line py-10">
-      <Container className="flex flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
+    <footer className="border-t-2 border-ink py-10">
+      <Container className="flex flex-col items-center justify-between gap-4 font-mono text-sm text-ink sm:flex-row">
         <p>
-          &copy; {new Date().getFullYear()} {site.company}
+          &copy; {new Date().getFullYear()} {site.company} <span className="text-muted">· made with next.js + three.js</span>
         </p>
         <p>
           Built by{" "}
@@ -427,7 +653,7 @@ export function Footer() {
             href={site.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-brand"
+            className="font-bold underline decoration-pink decoration-2 underline-offset-4 hover:bg-lime"
           >
             {site.name}
           </a>
