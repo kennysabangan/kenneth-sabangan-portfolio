@@ -1,10 +1,10 @@
-# Kenneth Sabangan: Developer Portfolio
+# Kenneth Sabangan: Full-Stack & AI Developer
 
-> Kenneth Sabangan, Full-Stack & AI Developer and founder of ScaleSolving LLC: custom-coded AI agents, chatbots, websites and production-ready SaaS MVPs, or AI integrated into your existing app.
+> A maximalist, 3D, animated developer portfolio showing real, deployed projects: custom-coded AI agents, chatbots, SaaS products and websites by Kenneth Sabangan, founder of ScaleSolving LLC.
 
 **Live site (planned):** https://kenneth-sabangan.vercel.app
 
-![Desktop screenshot of the portfolio](docs/screenshot-desktop.jpg)
+![Desktop screenshot of the portfolio at 1440px](docs/screenshot-desktop.jpg)
 
 <p align="center">
   <img src="docs/screenshot-mobile.jpg" alt="Mobile screenshot of the portfolio at 375px" width="300" />
@@ -12,24 +12,15 @@
 
 ## Features
 
-- **Hero**: "Kenneth Sabangan, Full-Stack & AI Developer" with photo, "6+ years coding" and clear hire / demo CTAs
-- **Services**:
-  - AI agents, chatbots & workflow automation (custom code + APIs)
-  - Custom websites, landing pages & booking funnels
-  - SaaS MVPs, dashboards & admin apps
-  - Fixes, integrations & taking prototypes to production
-- **Featured demos** as cards with a screenshot slot, one-line pitch, and Live demo + Code buttons:
-  - AI Customer Support Chatbot (website + WhatsApp, booking, human handoff)
-  - AI Lead-Qualification Agent (CRM, email, calendar, Slack, human review)
-  - Landing Page & Booking Funnel
-  - SaaS MVP Dashboard (Next.js + Supabase, auth, billing, AI insights)
-  - Website Clone & Redesign
-- **Tech stack**: Next.js, React, TypeScript, Supabase, Node, Vercel, Claude API, OpenAI API, MCP, Stripe, REST APIs/webhooks
-- **Process** (discovery → build → launch → support), **hire me** (Fiverr, Upwork, LinkedIn) and **contact**
-- All content in one file: [`config/site.ts`](config/site.ts) (demos, services, links, stack, photo URL, Upwork URL)
-- SEO: title/description, canonical URL, Open Graph + Twitter cards, generated OG image, `robots.txt`, `sitemap.xml`, JSON-LD Person schema
-- Light mode only, responsive with no horizontal scrolling (checked at 375, 390, 768 and 1440px; screenshots at 1440px desktop and 375px mobile)
-- Licensed Unsplash photos stored locally in `public/images`
+- **Interactive 3D hero** (Three.js / React Three Fiber): a glossy distorting blob, orbiting torus knot and ring, floating glass shapes and sparkles that tilt toward the pointer
+- **Animations everywhere** (Motion): letter-by-letter name reveal, blur-in sections, count-up stats, typing terminal, 3D tilt cards with glare, magnetic buttons, custom cursor, scroll progress bar, text scramble on nav links, dual skewed marquees, hover-fill service rows
+- **Real projects** with screenshots captured from their live URLs: OneTapRent, Orbitra SaaS MVP, AI Lead-Qualification Agent, AI Support Chatbot, ReduceTax, Shelf & Shed, UnitFlow, SwitchTo8, Solar Booking Funnel, Website Clone & Redesign. Each card has Live and Code links
+- **Side-quest archive** styled as a terminal listing of more public repos (trading bots, video automation, games, AI coursework)
+- **Rotating 3D tech-stack globe** you can steer with the mouse
+- Services, process and contact sections, with Fiverr, LinkedIn and GitHub links and a copy-email button
+- All content in one file: [`config/site.ts`](config/site.ts)
+- SEO: metadata, canonical URL, Open Graph + Twitter cards, generated OG image, `robots.txt`, `sitemap.xml`, JSON-LD Person schema
+- Light mode only. Respects `prefers-reduced-motion`. No horizontal scrolling (checked at 375, 390, 768 and 1440px)
 - No environment variables required
 
 ## Upwork-style use cases
@@ -41,14 +32,15 @@ Typical jobs this portfolio is built to win:
 - "Build an AI agent that qualifies leads, updates our CRM, books calls and alerts us in Slack"
 - "Custom-coded landing page and booking funnel to replace our slow template site"
 - "SaaS MVP in Next.js + Supabase with auth, Stripe billing and an admin dashboard"
-- "Fix our Lovable/Bolt/no-code prototype and make it production-ready"
+- "Fix our no-code or AI-generated prototype and make it production-ready"
 - "Connect Stripe, a CRM, a calendar and webhooks so our tools stop needing manual copy-paste"
 
 ## Tech stack (this site)
 
-- [Next.js 16](https://nextjs.org) (App Router) + React 19
-- TypeScript
+- [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
 - Tailwind CSS v4
+- [three.js](https://threejs.org), [@react-three/fiber](https://r3f.docs.pmnd.rs), [@react-three/drei](https://drei.docs.pmnd.rs)
+- [Motion](https://motion.dev) for animation
 - `next/image`, `next/font`, `next/og`
 - Deploys to Vercel with zero configuration
 
@@ -75,17 +67,17 @@ npm run build && npm start
 
 Everything lives in [`config/site.ts`](config/site.ts):
 
-- `PROFILE_PHOTO_URL`: the hero photo (currently `https://github.com/kennysabangan.png`). To use a local file, drop it in `public/images/` and set e.g. `"/images/kenneth.jpg"`.
-- `UPWORK_URL`: empty for now. The Upwork card in "Hire me" shows up as soon as you fill it in.
-- `demos`: name, pitch, planned live URL, repo name and screenshot image for each demo. Replace the placeholder photos with real screenshots in `public/images/` when the demos are live.
+- `projects`: featured projects (name, pitch, live URL, repo, screenshot in `public/projects/`, tags, accent color)
+- `archive`: the terminal-style list of extra repos
+- `PROFILE_PHOTO_URL`: the hero photo (currently `https://github.com/kennysabangan.png`)
+- `UPWORK_URL`: empty for now. The Upwork link appears in Contact as soon as you fill it in
+- `services`, `techStack`, `processSteps`, `stats`
+
+To refresh a project screenshot, capture the live site at 1440×900 and save it as a WebP in `public/projects/`.
 
 ## Deploy
 
-Import the repo in Vercel and deploy. No environment variables are needed. If the domain changes, update `site.url` in `config/site.ts` so canonical and Open Graph URLs stay correct.
-
-## Credits
-
-Photos from [Unsplash](https://unsplash.com) under the Unsplash License. All demo businesses and data are fictional.
+Import the repo in Vercel and deploy. No environment variables are needed. If the domain changes, update `site.url` in `config/site.ts`.
 
 ---
 
