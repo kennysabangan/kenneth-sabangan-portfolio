@@ -1,6 +1,6 @@
 # Kenneth Sabangan: Full-Stack & AI Developer
 
-> A maximalist, 3D, animated developer portfolio showing real, deployed projects: custom-coded AI agents, chatbots, SaaS products and websites by Kenneth Sabangan, founder of ScaleSolving LLC.
+> A maximalist, 3D, animated developer portfolio showing real shipped products plus live demo builds: custom-coded AI agents, chatbots, SaaS products and websites by Kenneth Sabangan, founder of ScaleSolving LLC.
 
 **Live site (planned):** https://kenneth-sabangan.vercel.app
 
@@ -14,7 +14,9 @@
 
 - **Interactive 3D hero** (Three.js / React Three Fiber): a glossy distorting blob, orbiting torus knot and ring, floating glass shapes and sparkles that tilt toward the pointer
 - **Animations everywhere** (Motion): letter-by-letter name reveal, blur-in sections, count-up stats, typing terminal, 3D tilt cards with glare, magnetic buttons, custom cursor, scroll progress bar, text scramble on nav links, dual skewed marquees, hover-fill service rows
-- **Real projects** with screenshots captured from their live URLs: OneTapRent, Orbitra SaaS MVP, AI Lead-Qualification Agent, AI Support Chatbot, ReduceTax, Shelf & Shed, UnitFlow, SwitchTo8, Solar Booking Funnel, Website Clone & Redesign. Each card has Live and Code links
+- **Real products**, marked with a "real product" badge: OneTapRent, ReduceTax, Shelf & Shed and SwitchTo8
+- **Demo builds**, in their own section and marked "demo · sample data": Orbitra SaaS MVP, AI Lead-Qualification Agent, AI Support Chatbot, Solar Booking Funnel and Website Clone & Redesign. The businesses and data are fictional, but the apps run live
+- Every card has a screenshot captured from its live URL, plus Live and Code links
 - **Side-quest archive** styled as a terminal listing of more public repos (trading bots, video automation, games, AI coursework)
 - **Rotating 3D tech-stack globe** you can steer with the mouse
 - Services, process and contact sections, with Fiverr, LinkedIn and GitHub links and a copy-email button

@@ -315,6 +315,15 @@ function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
             <span className={`rounded-full border-2 border-ink px-3 py-0.5 font-mono text-xs font-bold ${ACCENT[p.accent]}`}>
               {p.kind}
             </span>
+            {p.demo ? (
+              <span className="rounded-full border-2 border-dashed border-ink bg-white px-3 py-0.5 font-mono text-xs font-bold text-ink">
+                demo · sample data
+              </span>
+            ) : (
+              <span className="rounded-full border-2 border-ink bg-ink px-3 py-0.5 font-mono text-xs font-bold text-lime">
+                ● real product
+              </span>
+            )}
           </div>
           <h3 className={`mt-3 leading-tight font-black tracking-tight text-ink ${big ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
             {p.name}
@@ -352,38 +361,50 @@ function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
   );
 }
 
+function ProjectGrid({ items, children }: { items: Project[]; children?: React.ReactNode }) {
+  const [first, second, ...rest] = items;
+  return (
+    <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal className="min-w-0 sm:col-span-2">
+        <ProjectCard p={first} big />
+      </Reveal>
+      {second ? (
+        <Reveal delay={0.1} className="min-w-0">
+          <ProjectCard p={second} />
+        </Reveal>
+      ) : null}
+      {rest.map((p, i) => (
+        <Reveal key={p.repo} delay={(i % 3) * 0.08} className="min-w-0">
+          <ProjectCard p={p} />
+        </Reveal>
+      ))}
+      {children}
+    </div>
+  );
+}
+
 export function Work() {
-  const [first, second, ...rest] = projects;
+  const products = projects.filter((p) => !p.demo);
+  const demos = projects.filter((p) => p.demo);
   return (
     <section id="work" className="py-20 md:py-28">
       <Container>
         <SectionTitle
-          index="01. selected_work"
+          index="01. products"
           title={
             <>
-              Real things,{" "}
+              Real products,{" "}
               <span className="inline-block -rotate-2 rounded-xl border-2 border-ink bg-lime px-3 shadow-[5px_5px_0_0_#0a0a0a]">shipped</span>{" "}
               &amp; live
             </>
           }
-          sub="Every card is a deployed project with a real screenshot. Click through, break things, read the code."
+          sub="Apps I designed, built and launched myself. Click through to the live site or read the code."
         />
-        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <Reveal className="min-w-0 sm:col-span-2">
-            <ProjectCard p={first} big />
-          </Reveal>
-          <Reveal delay={0.1} className="min-w-0">
-            <ProjectCard p={second} />
-          </Reveal>
-          {rest.map((p, i) => (
-            <Reveal key={p.repo} delay={(i % 3) * 0.08} className="min-w-0">
-              <ProjectCard p={p} />
-            </Reveal>
-          ))}
+        <ProjectGrid items={products}>
           <Reveal delay={0.16} className="min-w-0">
             <a
               href="#contact"
-              className="group flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-3xl border-2 border-dashed border-ink bg-[linear-gradient(135deg,#c8ff2e,#7c5cff,#ff4fa3)] p-6 text-ink shadow-[8px_8px_0_0_#0a0a0a] transition-transform duration-300 hover:-rotate-1 animate-gradient"
+              className="group animate-gradient flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-3xl border-2 border-dashed border-ink bg-[linear-gradient(135deg,#c8ff2e,#7c5cff,#ff4fa3)] p-6 text-ink shadow-[8px_8px_0_0_#0a0a0a] transition-transform duration-300 hover:-rotate-1"
             >
               <span className="font-mono text-sm font-bold">{"// next up"}</span>
               <span className="text-4xl leading-[0.95] font-black tracking-tighter uppercase sm:text-5xl">
@@ -392,6 +413,20 @@ export function Work() {
               <span className="font-mono text-sm font-bold">slot open · let&apos;s ship it</span>
             </a>
           </Reveal>
+        </ProjectGrid>
+
+        <div id="demos" className="mt-28 scroll-mt-24">
+          <SectionTitle
+            index="01b. demo_builds"
+            title={
+              <>
+                Demo builds{" "}
+                <span className="font-display font-normal normal-case italic">you can try</span>
+              </>
+            }
+            sub="Working demos of the kind of thing clients hire me for. The businesses and data are fictional, but the code is real and the apps run live."
+          />
+          <ProjectGrid items={demos} />
         </div>
       </Container>
     </section>
