@@ -7,8 +7,8 @@
 // Remote URLs need their host in `images.remotePatterns` (next.config.ts).
 export const PROFILE_PHOTO_URL = "https://github.com/kennysabangan.png";
 
-// Fill this in when the Upwork profile is ready. While empty, the Upwork link is hidden.
-export const UPWORK_URL = "";
+// Upwork profile. Set to "" to hide the Upwork link.
+export const UPWORK_URL = "https://www.upwork.com/freelancers/~01c28e303589283248";
 
 export const GITHUB_USER = "kennysabangan";
 
