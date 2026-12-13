@@ -72,7 +72,7 @@ Everything lives in [`config/site.ts`](config/site.ts):
 - `projects`: featured projects (name, pitch, live URL, repo, screenshot in `public/projects/`, tags, accent color)
 - `archive`: the terminal-style list of extra repos
 - `PROFILE_PHOTO_URL`: the hero photo (currently `https://github.com/kennysabangan.png`)
-- `UPWORK_URL`: empty for now. The Upwork link appears in Contact as soon as you fill it in
+- `UPWORK_URL`: your Upwork profile link, shown in Contact and the JSON-LD. Set it to "" to hide it
 - `services`, `techStack`, `processSteps`, `stats`
 
 To refresh a project screenshot, capture the live site at 1440×900 and save it as a WebP in `public/projects/`.
