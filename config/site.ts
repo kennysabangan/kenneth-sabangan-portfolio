@@ -3,9 +3,8 @@
  * Edit this file to change links, projects, services, stack and copy.
  */
 
-// Swap this one value to change the profile photo.
-// Remote URLs need their host in `images.remotePatterns` (next.config.ts).
-export const PROFILE_PHOTO_URL = "https://github.com/kennysabangan.png";
+// Kenneth's real photo, self-hosted in /public. Swap the file to change it.
+export const PROFILE_PHOTO_URL = "/kenneth-sabangan.jpg";
 
 // Upwork profile. Set to "" to hide the Upwork link.
 export const UPWORK_URL = "https://www.upwork.com/freelancers/~01c28e303589283248";
@@ -52,8 +51,10 @@ export type Project = {
   pitch: string;
   /** Live URL without protocol. */
   live: string;
-  /** GitHub repository name under GITHUB_USER. */
-  repo: string;
+  /** Stable key for the card. */
+  slug: string;
+  /** Public GitHub repository under GITHUB_USER. Leave unset for private repos (they 404 for visitors). */
+  repo?: string;
   /** Real screenshot of the live site in /public/projects. */
   image: string;
   tags: string[];
@@ -73,7 +74,7 @@ export const projects: Project[] = [
     pitch:
       "Rent, repairs, leases and tenants for small landlords in one place, with a Claude connector that lets landlords run the business from a chat.",
     live: "onetaprent.vercel.app",
-    repo: "OneTapRent",
+    slug: "onetaprent",
     image: "/projects/onetaprent.webp",
     tags: ["Next.js", "Supabase", "MCP", "Claude"],
     accent: "blue",
@@ -84,7 +85,7 @@ export const projects: Project[] = [
     pitch:
       "Tax-strategy platform for advisors that turns client data into client-ready tax proposals in minutes instead of hours.",
     live: "reducetax.vercel.app",
-    repo: "ReduceTax",
+    slug: "reducetax",
     image: "/projects/reducetax.webp",
     tags: ["Next.js", "TypeScript", "Proposals"],
     accent: "lime",
@@ -95,7 +96,7 @@ export const projects: Project[] = [
     pitch:
       "The inventory app that answers “do I have it?” for home, garage, truck and job site. Works offline, shares with the household.",
     live: "shelfandshed.vercel.app",
-    repo: "ShelfAndShed",
+    slug: "shelfandshed",
     image: "/projects/shelfandshed.webp",
     tags: ["iOS app", "Offline-first", "Natural-language search"],
     accent: "pink",
@@ -106,7 +107,7 @@ export const projects: Project[] = [
     pitch:
       "A guide, toolkit and rent-check calculator for landlords switching their rentals to Section 8, built from real landlord experience.",
     live: "switchto8.vercel.app",
-    repo: "Section8",
+    slug: "section8",
     image: "/projects/switchto8.webp",
     tags: ["JavaScript", "Funnels", "Calculator"],
     accent: "orange",
@@ -117,7 +118,7 @@ export const projects: Project[] = [
     pitch:
       "Production-ready SaaS starter on Next.js + Supabase: auth, roles, Stripe billing and plain-English AI insights on revenue data.",
     live: "kenneth-saas-dashboard.vercel.app",
-    repo: "saas-analytics-dashboard",
+    slug: "saas-analytics-dashboard",
     image: "/projects/kenneth-saas-dashboard.webp",
     tags: ["Supabase", "Stripe", "AI insights"],
     accent: "violet",
@@ -129,6 +130,7 @@ export const projects: Project[] = [
     pitch:
       "An LLM agent with tool calling that scores every lead, updates the CRM, drafts email, books calendar slots and pings Slack, with human review.",
     live: "kenneth-ai-workflow.vercel.app",
+    slug: "ai-workflow-automation",
     repo: "ai-workflow-automation",
     image: "/projects/kenneth-ai-workflow.webp",
     tags: ["Tool calling", "CRM", "Slack"],
@@ -141,6 +143,7 @@ export const projects: Project[] = [
     pitch:
       "Website + WhatsApp assistant for a fictional HVAC company: answers from a knowledge base, books jobs and hands off to a human.",
     live: "kenneth-ai-chatbot.vercel.app",
+    slug: "ai-customer-support-chatbot",
     repo: "ai-customer-support-chatbot",
     image: "/projects/kenneth-ai-chatbot.webp",
     tags: ["Claude", "OpenAI", "WhatsApp"],
@@ -153,6 +156,7 @@ export const projects: Project[] = [
     pitch:
       "High-converting landing page with a savings quiz and booking funnel for a fictional solar installer.",
     live: "kenneth-funnel-demo.vercel.app",
+    slug: "landing-page-funnel-build",
     repo: "landing-page-funnel-build",
     image: "/projects/kenneth-funnel-demo.webp",
     tags: ["Next.js", "Tailwind", "Quiz"],
@@ -165,6 +169,7 @@ export const projects: Project[] = [
     pitch:
       "Pixel-faithful clones and modern redesigns of dated small-business sites, rebuilt in fast, SEO-ready Next.js.",
     live: "kenneth-website-redesign.vercel.app",
+    slug: "website-clone-redesign",
     repo: "website-clone-redesign",
     image: "/projects/kenneth-website-redesign.webp",
     tags: ["Next.js", "SEO", "Redesign"],
@@ -173,19 +178,24 @@ export const projects: Project[] = [
   },
 ];
 
-/** More public repos, shown as a `git log` style list. */
-export const archive: { repo: string; note: string; lang: string; year: number; live?: string }[] = [
-  { repo: "polymarket-bot", note: "Paper-trading bot with a real-time engine and dashboard", lang: "TypeScript", year: 2026 },
-  { repo: "faceless-youtube", note: "Daily market-brief automation + Remotion video rendering pipeline", lang: "TypeScript", year: 2026 },
-  { repo: "etsy-pod-store", note: "Automated Etsy print-on-demand store with a React dashboard", lang: "JavaScript", year: 2026 },
-  { repo: "polymarket-kalshi-arb", note: "Prediction-market price comparison across Polymarket and Kalshi", lang: "Python", year: 2026 },
-  { repo: "ai-accountability", note: "Atlas: an AI accountability partner for entrepreneurs", lang: "TypeScript", year: 2026 },
-  { repo: "RhythmPass", note: "Discovery platform for dancers: socials, classes and festivals by city", lang: "TypeScript", year: 2026 },
-  { repo: "tictactoe", note: "Tic-tac-toe with an unbeatable Minimax AI (Vite + React + TS)", lang: "TypeScript", year: 2023, live: "kennysabangan.github.io/tictactoe" },
-  { repo: "wordle", note: "Wordle rebuilt from scratch in Vue", lang: "Vue", year: 2023, live: "kennysabangan.github.io/wordle" },
-  { repo: "sorting-visualizer", note: "Animated sorting-algorithm visualizer", lang: "TypeScript", year: 2024 },
-  { repo: "discord-clone", note: "Real-time chat app modeled on Discord", lang: "TypeScript", year: 2023 },
-  { repo: "CS50-AI", note: "Harvard CS50 AI projects: search, minimax, ML and NLP in Python", lang: "Python", year: 2023 },
+/**
+ * More side projects, shown as a `git log` style list.
+ * `repo` is set only for public repos; `live` only for public sites that load.
+ * Rows with neither are shown as private builds without a link.
+ */
+export const archive: { name: string; note: string; lang: string; year: number; repo?: string; live?: string }[] = [
+  { name: "Bar-Boss", note: "MERN inventory-control system for bar owners to track stock and costs", lang: "JavaScript", year: 2022, repo: "Bar-Boss" },
+  { name: "polymarket-bot", note: "Paper-trading bot with a real-time engine and dashboard", lang: "TypeScript", year: 2026 },
+  { name: "faceless-youtube", note: "Daily market-brief automation + Remotion video rendering pipeline", lang: "TypeScript", year: 2026 },
+  { name: "etsy-pod-store", note: "Automated Etsy print-on-demand store with a React dashboard", lang: "JavaScript", year: 2026 },
+  { name: "polymarket-kalshi-arb", note: "Prediction-market price comparison across Polymarket and Kalshi", lang: "Python", year: 2026 },
+  { name: "ai-accountability", note: "Atlas: an AI accountability partner for entrepreneurs", lang: "TypeScript", year: 2026 },
+  { name: "RhythmPass", note: "Discovery platform for dancers: socials, classes and festivals by city", lang: "TypeScript", year: 2026 },
+  { name: "tictactoe", note: "Tic-tac-toe with an unbeatable Minimax AI (Vite + React + TS)", lang: "TypeScript", year: 2023, live: "kennysabangan.github.io/tictactoe/" },
+  { name: "wordle", note: "Wordle rebuilt from scratch in Vue", lang: "Vue", year: 2023, live: "kennysabangan.github.io/wordle/" },
+  { name: "sorting-visualizer", note: "Animated sorting-algorithm visualizer", lang: "TypeScript", year: 2024 },
+  { name: "discord-clone", note: "Real-time chat app modeled on Discord", lang: "TypeScript", year: 2023 },
+  { name: "CS50-AI", note: "Harvard CS50 AI projects: search, minimax, ML and NLP in Python", lang: "Python", year: 2023 },
 ];
 
 export const services = [
@@ -236,5 +246,8 @@ export const processSteps = [
   { cmd: "deploy", title: "Launch", body: "Tested on real devices, deployed to your domain, analytics on, and a walkthrough of everything shipped." },
   { cmd: "support", title: "Support", body: "Fixes, tweaks and new features after launch, plus clean code and docs your team can own." },
 ] as const;
+
+/** This site's own source (public). */
+export const SOURCE_REPO = "kenneth-sabangan-portfolio";
 
 export const githubRepoUrl = (repo: string) => `https://github.com/${GITHUB_USER}/${repo}`;

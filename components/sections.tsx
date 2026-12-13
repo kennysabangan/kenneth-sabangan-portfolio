@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   PROFILE_PHOTO_URL,
+  SOURCE_REPO,
   archive,
   githubRepoUrl,
   navLinks,
@@ -15,12 +16,10 @@ import {
 import {
   CopyEmail,
   CountUp,
-  HeroScene,
   LetterReveal,
   Magnetic,
   Reveal,
   Scramble,
-  StackGlobe,
   Terminal,
   Tilt,
 } from "./fx";
@@ -135,14 +134,6 @@ export function Header() {
 export function Hero() {
   return (
     <section id="top" className="bg-grid relative overflow-clip pt-28 pb-16 sm:pt-32 md:pb-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-0 size-[36rem] rounded-full bg-[radial-gradient(circle,#c8ff2e_0%,transparent_65%)] opacity-50 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 size-[30rem] rounded-full bg-[radial-gradient(circle,#ff4fa3_0%,transparent_65%)] opacity-25 blur-3xl"
-      />
       <Container className="relative">
         <Reveal y={20}>
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold sm:text-sm">
@@ -169,7 +160,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
+        <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_0.85fr]">
           <div className="order-2 min-w-0 lg:order-1">
             <Reveal delay={0.4}>
               <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-xl">
@@ -191,34 +182,23 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <div className="relative order-1 h-[340px] min-w-0 sm:h-[440px] lg:order-2 lg:h-[560px]">
-            <HeroScene />
-            <div className="pointer-events-none absolute right-2 bottom-2 sm:right-6 sm:bottom-6">
-              <div className="relative size-28 sm:size-36">
-                <svg viewBox="0 0 200 200" className="animate-spin-slow absolute inset-0 size-full" aria-hidden="true">
-                  <defs>
-                    <path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
-                  </defs>
-                  <text className="fill-ink font-mono text-[17px] font-bold tracking-[0.2em] uppercase">
-                    <textPath href="#circle">full-stack • ai • automation • saas •</textPath>
-                  </text>
-                </svg>
-                <div className="absolute inset-[22%] overflow-hidden rounded-full border-2 border-ink bg-white">
-                  <Image
-                    src={PROFILE_PHOTO_URL}
-                    alt={`Portrait of ${site.name}`}
-                    fill
-                    sizes="100px"
-                    className="object-cover"
-                    unoptimized
-                    priority
-                  />
-                </div>
+          <div className="relative order-1 mx-auto w-full max-w-[440px] min-w-0 lg:order-2 lg:mr-0">
+            <Reveal y={30}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-2 border-ink bg-white shadow-[10px_10px_0_0_#2b4cff]">
+                <Image
+                  src={PROFILE_PHOTO_URL}
+                  alt={`Photo of ${site.name}`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 440px, 90vw"
+                  className="object-cover object-[62%_35%]"
+                />
               </div>
-            </div>
-            <span className="absolute top-3 left-3 rotate-[-6deg] rounded-md border-2 border-ink bg-white px-2 py-1 font-mono text-[11px] font-bold shadow-[3px_3px_0_0_#0a0a0a] sm:text-xs">
-              {"<drag your mouse />"}
-            </span>
+              <div className="absolute -bottom-4 left-4 max-w-[calc(100%-2rem)] rotate-[-3deg] rounded-xl border-2 border-ink bg-lime px-4 py-2 shadow-[4px_4px_0_0_#0a0a0a]">
+                <p className="truncate font-black tracking-tight text-ink">{site.name}</p>
+                <p className="truncate font-mono text-xs font-bold text-ink/70">full-stack &amp; ai developer</p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </Container>
@@ -241,8 +221,8 @@ export function MarqueeBand() {
           ))}
         </div>
       </div>
-      <div className="mt-1 rotate-1 border-y-2 border-ink bg-ink py-3">
-        <div className="animate-marquee-reverse flex w-max gap-8 font-mono text-xl font-black whitespace-nowrap text-white uppercase sm:text-2xl">
+      <div className="mt-1 rotate-1 border-y-2 border-ink bg-white py-3">
+        <div className="animate-marquee-reverse flex w-max gap-8 font-mono text-xl font-black whitespace-nowrap text-ink uppercase sm:text-2xl">
           {["ai agents", "chatbots", "saas mvps", "automations", "landing pages", "integrations", "ai agents", "chatbots", "saas mvps", "automations", "landing pages", "integrations"].map((t, i) => (
             <span key={i} className="flex items-center gap-8">
               {t} <span className="text-pink">●</span>
@@ -320,8 +300,13 @@ function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
                 demo · sample data
               </span>
             ) : (
-              <span className="rounded-full border-2 border-ink bg-ink px-3 py-0.5 font-mono text-xs font-bold text-lime">
+              <span className="rounded-full border-2 border-ink bg-lime px-3 py-0.5 font-mono text-xs font-bold text-ink">
                 ● real product
+              </span>
+            )}
+            {p.repo ? null : (
+              <span className="rounded-full border-2 border-ink bg-paper px-3 py-0.5 font-mono text-xs font-bold text-ink">
+                🔒 Private build
               </span>
             )}
           </div>
@@ -345,15 +330,17 @@ function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
             >
               live ↗
             </a>
-            <a
-              href={githubRepoUrl(p.repo)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${p.name} source code on GitHub`}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-4 font-mono text-sm font-bold text-ink transition-colors hover:bg-lime"
-            >
-              {"</> code"}
-            </a>
+            {p.repo ? (
+              <a
+                href={githubRepoUrl(p.repo)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.name} source code on GitHub`}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-4 font-mono text-sm font-bold text-ink transition-colors hover:bg-lime"
+              >
+                {"</> code"}
+              </a>
+            ) : null}
           </div>
         </div>
       </article>
@@ -374,7 +361,7 @@ function ProjectGrid({ items, children }: { items: Project[]; children?: React.R
         </Reveal>
       ) : null}
       {rest.map((p, i) => (
-        <Reveal key={p.repo} delay={(i % 3) * 0.08} className="min-w-0">
+        <Reveal key={p.slug} delay={(i % 3) * 0.08} className="min-w-0">
           <ProjectCard p={p} />
         </Reveal>
       ))}
@@ -398,7 +385,7 @@ export function Work() {
               &amp; live
             </>
           }
-          sub="Apps I designed, built and launched myself. Click through to the live site or read the code."
+          sub="Apps I designed, built and launched myself. The code is private, but the live sites are open to try."
         />
         <ProjectGrid items={products}>
           <Reveal delay={0.16} className="min-w-0">
@@ -443,55 +430,67 @@ const LANG_COLOR: Record<string, string> = {
 };
 
 export function Archive() {
+  const row =
+    "grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 rounded-lg px-2 py-3 sm:grid-cols-[3.5rem_14rem_1fr_7rem_6.5rem]";
   return (
     <section aria-labelledby="archive-title" className="pb-20 md:pb-28">
       <Container>
         <Reveal>
-          <div className="overflow-hidden rounded-3xl border-2 border-ink bg-ink text-white shadow-[8px_8px_0_0_#7c5cff]">
-            <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-              <span className="size-3 rounded-full bg-[#ff5f57]" />
-              <span className="size-3 rounded-full bg-[#febc2e]" />
-              <span className="size-3 rounded-full bg-[#28c840]" />
-              <h3 id="archive-title" className="ml-2 truncate font-mono text-sm text-white/60">
+          <div className="overflow-hidden rounded-3xl border-2 border-ink bg-white text-ink shadow-[8px_8px_0_0_#7c5cff]">
+            <div className="flex items-center gap-2 border-b-2 border-ink bg-paper px-5 py-3">
+              <span className="size-3 shrink-0 rounded-full border border-ink bg-[#ff5f57]" />
+              <span className="size-3 shrink-0 rounded-full border border-ink bg-[#febc2e]" />
+              <span className="size-3 shrink-0 rounded-full border border-ink bg-[#28c840]" />
+              <h3 id="archive-title" className="ml-2 min-w-0 truncate font-mono text-sm text-muted">
                 ~/github/{site.links.github.split("/").pop()} — more side quests
               </h3>
             </div>
             <div className="p-4 font-mono text-sm sm:p-6">
-              <p className="mb-4 text-white/60">
-                <span className="text-lime">➜</span> ls ./experiments --sort=fun
+              <p className="mb-4 text-muted">
+                <span className="font-bold text-blue">➜</span> ls ./experiments --sort=fun
               </p>
-              <ul className="divide-y divide-white/10">
-                {archive.map((a) => (
-                  <li key={a.repo}>
-                    <a
-                      href={a.live ? `https://${a.live}` : githubRepoUrl(a.repo)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1 rounded-lg px-2 py-3 transition-all duration-200 hover:translate-x-1 hover:bg-lime hover:text-ink sm:grid-cols-[3.5rem_14rem_1fr_7rem_auto]"
-                    >
-                      <span className="text-white/40 group-hover:text-ink/60">{a.year}</span>
-                      <span className="min-w-0 truncate font-bold text-lime group-hover:text-ink">{a.repo}</span>
-                      <span className="col-span-3 row-start-2 text-white/70 group-hover:text-ink sm:col-span-1 sm:row-start-auto">
-                        {a.note}
-                      </span>
-                      <span className="hidden items-center gap-2 text-xs text-white/60 group-hover:text-ink sm:flex">
-                        <span className="size-2.5 rounded-full" style={{ background: LANG_COLOR[a.lang] ?? "#999" }} />
+              <ul className="divide-y divide-ink/10">
+                {archive.map((a) => {
+                  const href = a.live ? `https://${a.live}` : a.repo ? githubRepoUrl(a.repo) : null;
+                  const cells = (
+                    <>
+                      <span className="text-ink/50">{a.year}</span>
+                      <span className="min-w-0 truncate font-bold text-blue group-hover:text-ink">{a.name}</span>
+                      <span className="col-span-3 row-start-2 text-ink/75 sm:col-span-1 sm:row-start-auto">{a.note}</span>
+                      <span className="hidden items-center gap-2 text-xs text-ink/60 sm:flex">
+                        <span className="size-2.5 shrink-0 rounded-full" style={{ background: LANG_COLOR[a.lang] ?? "#999" }} />
                         {a.lang}
                       </span>
-                      <span className="col-start-3 row-start-1 text-white/50 group-hover:text-ink sm:col-start-auto sm:row-start-auto">
-                        ↗
+                      <span className="col-start-3 row-start-1 text-right text-xs whitespace-nowrap text-ink/60 sm:col-start-auto sm:row-start-auto">
+                        {href ? (a.live ? "live ↗" : "code ↗") : "private"}
                       </span>
-                    </a>
-                  </li>
-                ))}
+                    </>
+                  );
+                  return (
+                    <li key={a.name}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`group transition-all duration-200 hover:translate-x-1 hover:bg-lime ${row}`}
+                        >
+                          {cells}
+                        </a>
+                      ) : (
+                        <div className={row}>{cells}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
               <a
                 href={site.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-lime px-5 font-bold text-ink transition-transform hover:scale-105"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-lime px-5 font-bold text-ink transition-transform hover:scale-105"
               >
-                see all 150+ repos on GitHub ↗
+                see my public repos on GitHub ↗
               </a>
             </div>
           </div>
@@ -549,7 +548,7 @@ export function Services() {
 export function Stack() {
   return (
     <section id="stack" className="relative overflow-clip py-20 md:py-28">
-      <Container className="grid items-center gap-12 lg:grid-cols-2">
+      <Container>
         <div className="min-w-0">
           <SectionTitle
             index="03. stack"
@@ -558,14 +557,14 @@ export function Stack() {
                 Tools of <span className="text-blue">the trade</span>
               </>
             }
-            sub="Next.js, React, TypeScript, Supabase, Node, Vercel, Claude API, OpenAI API, MCP, Stripe, REST APIs and webhooks. Move your mouse over the globe to spin it."
+            sub="Next.js, React, TypeScript, Supabase, Node, Vercel, Claude API, OpenAI API, MCP, Stripe, REST APIs and webhooks."
           />
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap gap-2">
-              {techStack.slice(0, 11).map((t) => (
+              {techStack.map((t) => (
                 <span
                   key={t}
-                  className="rounded-lg border-2 border-ink bg-white px-3 py-1.5 font-mono text-sm font-bold transition-transform hover:-translate-y-1 hover:rotate-[-3deg] hover:bg-lime"
+                  className="rounded-lg border-2 border-ink bg-white px-4 py-2 font-mono text-base font-bold transition-transform hover:-translate-y-1 hover:rotate-[-3deg] hover:bg-lime"
                 >
                   {t}
                 </span>
@@ -573,9 +572,6 @@ export function Stack() {
             </div>
           </Reveal>
         </div>
-        <Reveal delay={0.15} className="min-w-0">
-          <StackGlobe items={techStack} />
-        </Reveal>
       </Container>
     </section>
   );
@@ -624,21 +620,21 @@ export function Contact() {
   return (
     <section id="contact" className="relative overflow-clip py-20 md:py-28">
       <Container>
-        <div className="relative overflow-hidden rounded-[2.5rem] border-2 border-ink bg-ink p-6 text-white shadow-[10px_10px_0_0_#ff4fa3] sm:p-10 md:p-14">
+        <div className="relative overflow-hidden rounded-[2.5rem] border-2 border-ink bg-white p-6 text-ink shadow-[10px_10px_0_0_#ff4fa3] sm:p-10 md:p-14">
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="relative z-10 min-w-0">
-              <p className="font-mono text-sm font-bold text-lime">{"//"} 05. contact</p>
+              <p className="font-mono text-sm font-bold text-blue">{"//"} 05. contact</p>
               <h2 className="mt-4 text-[clamp(2.6rem,8vw,6.5rem)] leading-[0.9] font-black tracking-tighter uppercase">
-                Let&apos;s build <span className="text-lime">something</span>{" "}
+                Let&apos;s build <span className="inline-block -rotate-1 rounded-xl border-2 border-ink bg-lime px-2">something</span>{" "}
                 <span className="font-display font-normal normal-case italic">loud.</span>
               </h2>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                 Tell me what you want to build, automate or fix. Timeline and budget range help. I&apos;ll reply with
                 questions and next steps.
               </p>
               <a
                 href={`mailto:${site.email}?subject=Project%20inquiry`}
-                className="mt-8 block font-mono text-[clamp(1.1rem,3.4vw,2rem)] font-bold break-all text-white underline decoration-lime decoration-4 underline-offset-8 transition-colors hover:text-lime"
+                className="mt-8 block font-mono text-[clamp(1.1rem,3.4vw,2rem)] font-bold break-all text-ink underline decoration-pink decoration-4 underline-offset-8 transition-colors hover:text-blue"
               >
                 {site.email}
               </a>
@@ -655,17 +651,27 @@ export function Contact() {
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white/30 px-5 font-mono text-sm font-bold transition-all hover:-translate-y-0.5 hover:border-lime hover:bg-lime hover:text-ink"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-5 font-mono text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-lime"
                   >
                     {p.name} ↗
                   </a>
                 ))}
               </div>
             </div>
-            <div className="relative h-[300px] min-w-0 sm:h-[380px] lg:h-[460px]">
-              <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle,rgba(200,255,46,0.25),transparent_65%)]" />
-              <HeroScene compact />
-            </div>
+            <figure className="mx-auto w-full max-w-[340px] min-w-0">
+              <div className="relative aspect-square overflow-hidden rounded-[2rem] border-2 border-ink shadow-[6px_6px_0_0_#c8ff2e]">
+                <Image
+                  src={PROFILE_PHOTO_URL}
+                  alt={`Photo of ${site.name}`}
+                  fill
+                  sizes="340px"
+                  className="object-cover object-[62%_35%]"
+                />
+              </div>
+              <figcaption className="mt-4 text-center font-mono text-sm font-bold text-ink">
+                {site.name} <span className="text-muted">· you&apos;ll work with me directly</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </Container>
@@ -680,7 +686,16 @@ export function Footer() {
     <footer className="border-t-2 border-ink py-10">
       <Container className="flex flex-col items-center justify-between gap-4 font-mono text-sm text-ink sm:flex-row">
         <p>
-          &copy; {new Date().getFullYear()} {site.company} <span className="text-muted">· made with next.js + three.js</span>
+          &copy; {new Date().getFullYear()} {site.company} <span className="text-muted">· made with next.js ·{" "}
+            <a
+              href={githubRepoUrl(SOURCE_REPO)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-blue decoration-2 underline-offset-4 hover:bg-lime"
+            >
+              source
+            </a>
+          </span>
         </p>
         <p>
           Built by{" "}

@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import {
   animate,
   motion,
@@ -12,31 +11,6 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-
-/* ---------- 3D scene, client only ---------- */
-
-const HeroSceneLazy = dynamic(() => import("./three/HeroScene"), {
-  ssr: false,
-  loading: () => <SceneFallback />,
-});
-
-function SceneFallback() {
-  return (
-    <div className="grid h-full w-full place-items-center">
-      <div className="size-48 animate-pulse rounded-full bg-[radial-gradient(circle_at_30%_30%,#7c5cff,#2b4cff_60%,transparent_70%)] blur-sm" />
-    </div>
-  );
-}
-
-export function HeroScene({ compact = false }: { compact?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "200px", once: true });
-  return (
-    <div ref={ref} className="h-full w-full">
-      {inView ? <HeroSceneLazy compact={compact} /> : <SceneFallback />}
-    </div>
-  );
-}
 
 /* ---------- Reveal on scroll ---------- */
 
@@ -262,7 +236,7 @@ export function ScrollProgress() {
 const TERMINAL: { cmd: string; out: string[] }[] = [
   { cmd: "whoami", out: ["kenneth-sabangan // full-stack & ai developer"] },
   { cmd: "cat stack.txt", out: ["next.js  typescript  supabase  claude  openai  mcp  stripe"] },
-  { cmd: "git log --oneline | wc -l", out: ["150+ public repos, shipping since 2020"] },
+  { cmd: "git log --oneline | wc -l", out: ["shipping code since 2020"] },
   { cmd: "./hire --now", out: ["✓ available for new projects"] },
 ];
 
@@ -301,111 +275,30 @@ export function Terminal() {
   }, [reduce]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-ink text-[13px] text-white shadow-[6px_6px_0_0_#c8ff2e] sm:text-sm">
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
-        <span className="size-3 rounded-full bg-[#ff5f57]" />
-        <span className="size-3 rounded-full bg-[#febc2e]" />
-        <span className="size-3 rounded-full bg-[#28c840]" />
-        <span className="ml-2 truncate font-mono text-xs text-white/50">~/kenneth — zsh</span>
+    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white text-[13px] text-ink shadow-[6px_6px_0_0_#c8ff2e] sm:text-sm">
+      <div className="flex items-center gap-2 border-b-2 border-ink bg-paper px-4 py-2.5">
+        <span className="size-3 shrink-0 rounded-full border border-ink bg-[#ff5f57]" />
+        <span className="size-3 shrink-0 rounded-full border border-ink bg-[#febc2e]" />
+        <span className="size-3 shrink-0 rounded-full border border-ink bg-[#28c840]" />
+        <span className="ml-2 min-w-0 truncate font-mono text-xs text-muted">~/kenneth — zsh</span>
       </div>
       <div className="min-h-[13.5rem] space-y-1 p-4 font-mono leading-relaxed">
         {(reduce ? ALL_LINES : lines).map((l, i) =>
           l.kind === "cmd" ? (
             <p key={i} className="break-words">
-              <span className="text-lime">➜</span> <span className="text-[#7cc7ff]">~</span> {l.text}
+              <span className="font-bold text-[#1a9e3a]">➜</span> <span className="text-blue">~</span> {l.text}
             </p>
           ) : (
-            <p key={i} className="break-words text-white/70">
+            <p key={i} className="break-words text-ink/65">
               {l.text}
             </p>
           ),
         )}
         <p className="break-words">
-          <span className="text-lime">➜</span> <span className="text-[#7cc7ff]">~</span> {typing}
-          <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-[blink_1s_steps(1)_infinite] bg-lime" />
+          <span className="font-bold text-[#1a9e3a]">➜</span> <span className="text-blue">~</span> {typing}
+          <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-[blink_1s_steps(1)_infinite] bg-blue" />
         </p>
       </div>
-    </div>
-  );
-}
-
-/* ---------- Rotating 3D tech globe (CSS 3D) ---------- */
-
-export function StackGlobe({ items }: { items: readonly string[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const [radius, setRadius] = useState(150);
-  const rot = useRef({ x: -0.2, y: 0, vx: 0.0025, vy: 0.006 });
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setRadius(Math.min(e.contentRect.width, 460) / 2.6));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const nodes = Array.from(el.querySelectorAll<HTMLElement>("[data-tag]"));
-    const n = nodes.length;
-    const pts = nodes.map((_, i) => {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / n);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      return [Math.cos(theta) * Math.sin(phi), Math.sin(theta) * Math.sin(phi), Math.cos(phi)];
-    });
-    let raf = 0;
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      rot.current.vy = ((e.clientX - r.left) / r.width - 0.5) * 0.03;
-      rot.current.vx = -((e.clientY - r.top) / r.height - 0.5) * 0.03;
-    };
-    el.addEventListener("pointermove", onMove);
-    const tick = () => {
-      const s = rot.current;
-      if (!reduce) {
-        s.x += s.vx;
-        s.y += s.vy;
-      }
-      const cx = Math.cos(s.x),
-        sx = Math.sin(s.x),
-        cy = Math.cos(s.y),
-        sy = Math.sin(s.y);
-      nodes.forEach((node, i) => {
-        const [x0, y0, z0] = pts[i];
-        const x1 = x0 * cy + z0 * sy;
-        const z1 = -x0 * sy + z0 * cy;
-        const y2 = y0 * cx - z1 * sx;
-        const z2 = y0 * sx + z1 * cx;
-        const scale = (z2 + 2) / 3;
-        node.style.transform = `translate(-50%, -50%) translate3d(${x1 * radius}px, ${y2 * radius}px, 0) scale(${scale})`;
-        node.style.opacity = String(0.25 + ((z2 + 1) / 2) * 0.75);
-        node.style.zIndex = String(Math.round(z2 * 100) + 100);
-      });
-      raf = requestAnimationFrame(tick);
-    };
-    tick();
-    return () => {
-      cancelAnimationFrame(raf);
-      el.removeEventListener("pointermove", onMove);
-    };
-  }, [radius, reduce, items]);
-
-  const palette = ["bg-blue text-white", "bg-lime text-ink", "bg-pink text-white", "bg-orange text-ink", "bg-violet text-white", "bg-ink text-white"];
-  return (
-    <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[460px] select-none" data-cursor>
-      <div className="absolute inset-[12%] rounded-full border-2 border-dashed border-ink/15" />
-      <div className="absolute inset-[30%] rounded-full bg-[radial-gradient(circle,#c8ff2e_0%,transparent_70%)] opacity-60 blur-2xl" />
-      {items.map((t, i) => (
-        <span
-          key={t}
-          data-tag
-          className={`absolute top-1/2 left-1/2 rounded-full border-2 border-ink px-3 py-1 font-mono text-xs font-bold whitespace-nowrap will-change-transform sm:text-sm ${palette[i % palette.length]}`}
-        >
-          {t}
-        </span>
-      ))}
     </div>
   );
 }
