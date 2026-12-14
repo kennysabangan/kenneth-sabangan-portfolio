@@ -237,7 +237,6 @@ export const techStack = [
   "Tailwind",
   "PostgreSQL",
   "Python",
-  "Three.js",
 ] as const;
 
 export const processSteps = [
