@@ -195,8 +195,8 @@ export function Hero() {
                 />
               </div>
               <div className="absolute -bottom-4 left-4 max-w-[calc(100%-2rem)] rotate-[-3deg] rounded-xl border-2 border-ink bg-lime px-4 py-2 shadow-[4px_4px_0_0_#0a0a0a]">
-                <p className="truncate font-black tracking-tight text-ink">{site.name}</p>
-                <p className="truncate font-mono text-xs font-bold text-ink/70">full-stack &amp; ai developer</p>
+                <p className="font-black tracking-tight text-ink">{site.name}</p>
+                <p className="font-mono text-xs font-bold text-ink/70">full-stack &amp; ai developer</p>
               </div>
             </Reveal>
           </div>
@@ -268,8 +268,8 @@ function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
           <span className="size-3 shrink-0 rounded-full border border-ink bg-[#ff5f57]" />
           <span className="size-3 shrink-0 rounded-full border border-ink bg-[#febc2e]" />
           <span className="size-3 shrink-0 rounded-full border border-ink bg-[#28c840]" />
-          <span className="ml-2 min-w-0 truncate rounded-full bg-white px-3 py-0.5 font-mono text-xs text-muted ring-1 ring-ink/15">
-            https://{p.live}
+          <span className="ml-2 min-w-0 rounded-full bg-white px-3 py-0.5 font-mono text-[11px] leading-snug break-all text-muted ring-1 ring-ink/15 sm:text-xs">
+            {p.live}
           </span>
         </div>
         <a
@@ -441,7 +441,7 @@ export function Archive() {
               <span className="size-3 shrink-0 rounded-full border border-ink bg-[#ff5f57]" />
               <span className="size-3 shrink-0 rounded-full border border-ink bg-[#febc2e]" />
               <span className="size-3 shrink-0 rounded-full border border-ink bg-[#28c840]" />
-              <h3 id="archive-title" className="ml-2 min-w-0 truncate font-mono text-sm text-muted">
+              <h3 id="archive-title" className="ml-2 min-w-0 font-mono text-sm leading-snug break-words text-muted">
                 ~/github/{site.links.github.split("/").pop()} — more side quests
               </h3>
             </div>
@@ -455,7 +455,7 @@ export function Archive() {
                   const cells = (
                     <>
                       <span className="text-ink/50">{a.year}</span>
-                      <span className="min-w-0 truncate font-bold text-blue group-hover:text-ink">{a.name}</span>
+                      <span className="min-w-0 font-bold break-all text-blue group-hover:text-ink">{a.name}</span>
                       <span className="col-span-3 row-start-2 text-ink/75 sm:col-span-1 sm:row-start-auto">{a.note}</span>
                       <span className="hidden items-center gap-2 text-xs text-ink/60 sm:flex">
                         <span className="size-2.5 shrink-0 rounded-full" style={{ background: LANG_COLOR[a.lang] ?? "#999" }} />
