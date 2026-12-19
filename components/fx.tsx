@@ -203,13 +203,13 @@ export function Cursor() {
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[99] rounded-full border-2 border-ink mix-blend-difference"
+        className="pointer-events-none fixed top-0 left-0 z-[99] rounded-full border border-ink/40"
         style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
         animate={{
           width: hover ? 64 : 34,
           height: hover ? 64 : 34,
-          backgroundColor: hover ? "rgba(200,255,46,1)" : "rgba(200,255,46,0)",
-          borderColor: hover ? "rgba(200,255,46,1)" : "rgba(10,10,10,1)",
+          backgroundColor: hover ? "rgba(24,24,27,0.06)" : "rgba(24,24,27,0)",
+          borderColor: hover ? "rgba(24,24,27,0.25)" : "rgba(24,24,27,0.4)",
         }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
       />
@@ -225,7 +225,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[linear-gradient(90deg,#2b4cff,#7c5cff,#ff4fa3,#ff7a1a,#c8ff2e)]"
+      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-ink"
       style={{ scaleX }}
     />
   );
@@ -245,8 +245,12 @@ const ALL_LINES = TERMINAL.flatMap((t) => [
   ...t.out.map((o) => ({ text: o, kind: "out" as const })),
 ]);
 
+const noopSubscribe = () => () => {};
+
 export function Terminal() {
   const reduce = useReducedMotion();
+  // false during SSR and hydration, so the reduced-motion transcript can't cause a hydration mismatch
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [lines, setLines] = useState<{ text: string; kind: "cmd" | "out" }[]>([]);
   const [typing, setTyping] = useState("");
 
@@ -275,18 +279,18 @@ export function Terminal() {
   }, [reduce]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white text-[13px] text-ink shadow-[6px_6px_0_0_#c8ff2e] sm:text-sm">
-      <div className="flex items-center gap-2 border-b-2 border-ink bg-paper px-4 py-2.5">
-        <span className="size-3 shrink-0 rounded-full border border-ink bg-[#ff5f57]" />
-        <span className="size-3 shrink-0 rounded-full border border-ink bg-[#febc2e]" />
-        <span className="size-3 shrink-0 rounded-full border border-ink bg-[#28c840]" />
+    <div className="overflow-hidden rounded-2xl border border-line bg-white text-[13px] text-ink shadow-soft sm:text-sm">
+      <div className="flex items-center gap-2 border-b border-line bg-paper px-4 py-2.5">
+        <span className="size-2.5 shrink-0 rounded-full bg-[#d4d4d8]" />
+        <span className="size-2.5 shrink-0 rounded-full bg-[#d4d4d8]" />
+        <span className="size-2.5 shrink-0 rounded-full bg-[#d4d4d8]" />
         <span className="ml-2 min-w-0 truncate font-mono text-xs text-muted">~/kenneth — zsh</span>
       </div>
       <div className="min-h-[13.5rem] space-y-1 p-4 font-mono leading-relaxed">
-        {(reduce ? ALL_LINES : lines).map((l, i) =>
+        {(reduce && hydrated ? ALL_LINES : lines).map((l, i) =>
           l.kind === "cmd" ? (
             <p key={i} className="break-words">
-              <span className="font-bold text-[#1a9e3a]">➜</span> <span className="text-blue">~</span> {l.text}
+              <span className="font-bold text-slate">➜</span> <span className="text-muted">~</span> {l.text}
             </p>
           ) : (
             <p key={i} className="break-words text-ink/65">
@@ -295,8 +299,8 @@ export function Terminal() {
           ),
         )}
         <p className="break-words">
-          <span className="font-bold text-[#1a9e3a]">➜</span> <span className="text-blue">~</span> {typing}
-          <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-[blink_1s_steps(1)_infinite] bg-blue" />
+          <span className="font-bold text-slate">➜</span> <span className="text-muted">~</span> {typing}
+          <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-[blink_1s_steps(1)_infinite] bg-ink/70" />
         </p>
       </div>
     </div>
@@ -348,7 +352,7 @@ export function CopyEmail({ email }: { email: string }) {
           window.location.href = `mailto:${email}`;
         }
       }}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-5 py-2.5 font-mono text-sm font-bold text-ink shadow-[4px_4px_0_0_#0a0a0a] transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink shadow-soft transition-colors hover:border-[#d4d4d8] hover:bg-paper"
     >
       {copied ? "✓ copied!" : "copy email"}
     </button>

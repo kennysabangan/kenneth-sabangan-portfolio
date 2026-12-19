@@ -1,6 +1,6 @@
 # Kenneth Sabangan: Full-Stack & AI Developer
 
-> A maximalist, animated, light-mode developer portfolio showing real shipped products plus live demo builds: custom-coded AI agents, chatbots, SaaS products and websites by Kenneth Sabangan, founder of ScaleSolving LLC.
+> A refined, animated, light-mode developer portfolio showing real shipped products plus live demo builds: custom-coded AI agents, chatbots, SaaS products and websites by Kenneth Sabangan, founder of ScaleSolving LLC.
 
 **Live site (planned):** https://kenneth-sabangan.vercel.app
 
@@ -12,8 +12,8 @@
 
 ## Features
 
-- **Photo hero**: Kenneth's real photo as a large portrait. No 3D or illustrated graphics anywhere; every visual is a real photo or a real project screenshot
-- **Animations everywhere** (Motion): letter-by-letter name reveal, blur-in sections, count-up stats, typing terminal, 3D tilt cards with glare, magnetic buttons, custom cursor, scroll progress bar, text scramble on nav links, dual skewed marquees, hover-fill service rows
+- **Photo hero**: Kenneth's real photo as a compact, cleanly framed portrait beside the headline. Neutral palette (white, off-white, charcoal, muted slate) with 1px borders and soft shadows. No 3D or illustrated graphics anywhere; every visual is a real photo or a real project screenshot
+- **Animations everywhere** (Motion): letter-by-letter name reveal, blur-in sections, count-up stats, typing terminal, 3D tilt cards with glare, magnetic buttons, custom cursor, scroll progress bar, text scramble on nav links, tech-stack marquee
 - **Real products**, marked with a "real product" badge: OneTapRent, ReduceTax, Shelf & Shed and SwitchTo8
 - **Demo builds**, in their own section and marked "demo · sample data": Orbitra SaaS MVP, AI Lead-Qualification Agent, AI Support Chatbot, Solar Booking Funnel and Website Clone & Redesign. The businesses and data are fictional, but the apps run live
 - Every card has a screenshot captured from its live URL and a Live link. Code links appear only for public repos; private ones show a "Private build" label
@@ -67,7 +67,7 @@ npm run build && npm start
 
 Everything lives in [`config/site.ts`](config/site.ts):
 
-- `projects`: featured projects (name, pitch, live URL, `repo` only if public, screenshot in `public/projects/`, tags, accent color)
+- `projects`: featured projects (name, pitch, live URL, `repo` only if public, screenshot in `public/projects/`, tags)
 - `archive`: the terminal-style list of extra repos
 - `PROFILE_PHOTO_URL`: the hero photo (self-hosted at `public/kenneth-sabangan.jpg`)
 - `UPWORK_URL`: your Upwork profile link, shown in Contact and the JSON-LD. Set it to "" to hide it
