@@ -58,7 +58,6 @@ export type Project = {
   /** Real screenshot of the live site in /public/projects. */
   image: string;
   tags: string[];
-  accent: "blue" | "lime" | "pink" | "orange" | "violet";
   /** Portfolio demo with fictional businesses and sample data (not a real product). */
   demo?: boolean;
 };
@@ -77,7 +76,6 @@ export const projects: Project[] = [
     slug: "onetaprent",
     image: "/projects/onetaprent.webp",
     tags: ["Next.js", "Supabase", "MCP", "Claude"],
-    accent: "blue",
   },
   {
     name: "ReduceTax",
@@ -88,7 +86,6 @@ export const projects: Project[] = [
     slug: "reducetax",
     image: "/projects/reducetax.webp",
     tags: ["Next.js", "TypeScript", "Proposals"],
-    accent: "lime",
   },
   {
     name: "Shelf & Shed",
@@ -99,7 +96,6 @@ export const projects: Project[] = [
     slug: "shelfandshed",
     image: "/projects/shelfandshed.webp",
     tags: ["iOS app", "Offline-first", "Natural-language search"],
-    accent: "pink",
   },
   {
     name: "SwitchTo8",
@@ -110,7 +106,6 @@ export const projects: Project[] = [
     slug: "section8",
     image: "/projects/switchto8.webp",
     tags: ["JavaScript", "Funnels", "Calculator"],
-    accent: "orange",
   },
   {
     name: "Orbitra SaaS MVP",
@@ -121,7 +116,6 @@ export const projects: Project[] = [
     slug: "saas-analytics-dashboard",
     image: "/projects/kenneth-saas-dashboard.webp",
     tags: ["Supabase", "Stripe", "AI insights"],
-    accent: "violet",
     demo: true,
   },
   {
@@ -134,7 +128,6 @@ export const projects: Project[] = [
     repo: "ai-workflow-automation",
     image: "/projects/kenneth-ai-workflow.webp",
     tags: ["Tool calling", "CRM", "Slack"],
-    accent: "lime",
     demo: true,
   },
   {
@@ -147,7 +140,6 @@ export const projects: Project[] = [
     repo: "ai-customer-support-chatbot",
     image: "/projects/kenneth-ai-chatbot.webp",
     tags: ["Claude", "OpenAI", "WhatsApp"],
-    accent: "orange",
     demo: true,
   },
   {
@@ -160,7 +152,6 @@ export const projects: Project[] = [
     repo: "landing-page-funnel-build",
     image: "/projects/kenneth-funnel-demo.webp",
     tags: ["Next.js", "Tailwind", "Quiz"],
-    accent: "pink",
     demo: true,
   },
   {
@@ -173,7 +164,6 @@ export const projects: Project[] = [
     repo: "website-clone-redesign",
     image: "/projects/kenneth-website-redesign.webp",
     tags: ["Next.js", "SEO", "Redesign"],
-    accent: "violet",
     demo: true,
   },
 ];
