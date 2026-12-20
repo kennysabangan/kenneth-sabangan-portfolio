@@ -13,12 +13,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#18181b",
-          color: "#fff",
+          background: "#865700",
+          color: "#fbfaf7",
           borderRadius: 14,
           fontSize: 30,
           fontWeight: 700,
-          fontFamily: "sans-serif",
+          fontFamily: "serif",
         }}
       >
         KS
