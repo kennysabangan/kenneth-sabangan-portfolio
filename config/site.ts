@@ -7,7 +7,7 @@
 export const PROFILE_PHOTO_URL = "/kenneth-sabangan.jpg";
 
 // Upwork profile. Set to "" to hide the Upwork link.
-export const UPWORK_URL = "https://www.upwork.com/freelancers/~01c28e303589283248";
+export const UPWORK_URL = "https://www.upwork.com/freelancers/kennethsabangan";
 
 export const GITHUB_USER = "kennysabangan";
 
@@ -31,18 +31,10 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { label: "work", href: "#work" },
-  { label: "services", href: "#services" },
-  { label: "stack", href: "#stack" },
-  { label: "process", href: "#process" },
-  { label: "contact", href: "#contact" },
-] as const;
-
-export const stats = [
-  { value: 150, suffix: "+", label: "public repos on GitHub" },
-  { value: 6, suffix: "+", label: "years writing code" },
-  { value: 4, suffix: "", label: "real products shipped" },
-  { value: 5, suffix: "", label: "live demo builds to try" },
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Stack", href: "#stack" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
 export type Project = {
@@ -60,6 +52,10 @@ export type Project = {
   tags: string[];
   /** Portfolio demo with fictional businesses and sample data (not a real product). */
   demo?: boolean;
+  /** Uppercase category pill, e.g. "AI AGENT · LIVE DEMO". */
+  category: string;
+  /** Primary CTA label. */
+  cta: "Live demo" | "Visit site";
 };
 
 /**
@@ -71,9 +67,11 @@ export const projects: Project[] = [
     name: "OneTapRent",
     kind: "SaaS product",
     pitch:
-      "Rent, repairs, leases and tenants for small landlords in one place, with a Claude connector that lets landlords run the business from a chat.",
+      "Small landlords juggle rent, repairs, leases and tenant messages across spreadsheets and texts. I built one app that handles all of it, plus a Claude connector so a landlord can run the business from a chat. It is a live product, and the codebase is private.",
     live: "onetaprent.vercel.app",
     slug: "onetaprent",
+    category: "SAAS PRODUCT · PRIVATE BUILD",
+    cta: "Visit site",
     image: "/projects/onetaprent.webp",
     tags: ["Next.js", "Supabase", "MCP", "Claude"],
   },
@@ -81,9 +79,11 @@ export const projects: Project[] = [
     name: "ReduceTax",
     kind: "SaaS product",
     pitch:
-      "Tax-strategy platform for advisors that turns client data into client-ready tax proposals in minutes instead of hours.",
+      "Tax advisors were spending hours turning client data into proposals. ReduceTax takes that data and produces a client-ready tax-strategy proposal in minutes. Built in Next.js and TypeScript as a live, private product.",
     live: "reducetax.vercel.app",
     slug: "reducetax",
+    category: "SAAS PRODUCT · PRIVATE BUILD",
+    cta: "Visit site",
     image: "/projects/reducetax.webp",
     tags: ["Next.js", "TypeScript", "Proposals"],
   },
@@ -91,9 +91,11 @@ export const projects: Project[] = [
     name: "Shelf & Shed",
     kind: "Mobile + web app",
     pitch:
-      "The inventory app that answers “do I have it?” for home, garage, truck and job site. Works offline, shares with the household.",
+      "An inventory app that answers “do I have it?” for the home, garage, truck and job site. It works offline, shares with the whole household and finds items with natural-language search.",
     live: "shelfandshed.vercel.app",
     slug: "shelfandshed",
+    category: "MOBILE + WEB APP · PRIVATE BUILD",
+    cta: "Visit site",
     image: "/projects/shelfandshed.webp",
     tags: ["iOS app", "Offline-first", "Natural-language search"],
   },
@@ -101,19 +103,23 @@ export const projects: Project[] = [
     name: "SwitchTo8",
     kind: "Product site + tools",
     pitch:
-      "A guide, toolkit and rent-check calculator for landlords switching their rentals to Section 8, built from real landlord experience.",
+      "Landlords switching rentals to Section 8 had no single, practical guide. SwitchTo8 pairs a step-by-step guide with a toolkit and a rent-check calculator, built from real landlord experience.",
     live: "switchto8.vercel.app",
     slug: "section8",
+    category: "PRODUCT SITE + TOOLS · PRIVATE BUILD",
+    cta: "Visit site",
     image: "/projects/switchto8.webp",
     tags: ["JavaScript", "Funnels", "Calculator"],
   },
   {
-    name: "Orbitra SaaS MVP",
+    name: "Orbitra SaaS Dashboard",
     kind: "SaaS MVP",
     pitch:
-      "Production-ready SaaS starter on Next.js + Supabase: auth, roles, Stripe billing and plain-English AI insights on revenue data.",
+      "A production-ready SaaS starter on Next.js and Supabase: auth, roles, Stripe billing and plain-English AI insights on revenue data. It is the base I use to get an MVP live in weeks, not months.",
     live: "kenneth-saas-dashboard.vercel.app",
     slug: "saas-analytics-dashboard",
+    category: "SAAS MVP · PRIVATE BUILD",
+    cta: "Live demo",
     image: "/projects/kenneth-saas-dashboard.webp",
     tags: ["Supabase", "Stripe", "AI insights"],
     demo: true,
@@ -122,9 +128,11 @@ export const projects: Project[] = [
     name: "AI Lead-Qualification Agent",
     kind: "AI agent",
     pitch:
-      "An LLM agent with tool calling that scores every lead, updates the CRM, drafts email, books calendar slots and pings Slack, with human review.",
+      "Sales teams lose hot leads while qualifying by hand. This LLM agent uses tool calling to score each lead, update the CRM, draft the email, book a calendar slot and ping Slack, with a human review step before anything goes out.",
     live: "kenneth-ai-workflow.vercel.app",
     slug: "ai-workflow-automation",
+    category: "AI AGENT · LIVE DEMO",
+    cta: "Live demo",
     repo: "ai-workflow-automation",
     image: "/projects/kenneth-ai-workflow.webp",
     tags: ["Tool calling", "CRM", "Slack"],
@@ -134,9 +142,11 @@ export const projects: Project[] = [
     name: "AI Support Chatbot",
     kind: "AI chatbot",
     pitch:
-      "Website + WhatsApp assistant for a fictional HVAC company: answers from a knowledge base, books jobs and hands off to a human.",
+      "A website and WhatsApp assistant for a fictional HVAC company. It answers from a knowledge base, books jobs and hands off to a human when it should, so the phone stops ringing for the same ten questions.",
     live: "kenneth-ai-chatbot.vercel.app",
     slug: "ai-customer-support-chatbot",
+    category: "AI CHATBOT · LIVE DEMO",
+    cta: "Live demo",
     repo: "ai-customer-support-chatbot",
     image: "/projects/kenneth-ai-chatbot.webp",
     tags: ["Claude", "OpenAI", "WhatsApp"],
@@ -146,9 +156,11 @@ export const projects: Project[] = [
     name: "Solar Booking Funnel",
     kind: "Landing page + funnel",
     pitch:
-      "High-converting landing page with a savings quiz and booking funnel for a fictional solar installer.",
+      "A conversion-focused landing page for a fictional solar installer, with a savings quiz that qualifies visitors and drops them straight into a booking flow.",
     live: "kenneth-funnel-demo.vercel.app",
     slug: "landing-page-funnel-build",
+    category: "LANDING PAGE & FUNNEL",
+    cta: "Live demo",
     repo: "landing-page-funnel-build",
     image: "/projects/kenneth-funnel-demo.webp",
     tags: ["Next.js", "Tailwind", "Quiz"],
@@ -158,9 +170,11 @@ export const projects: Project[] = [
     name: "Website Clone & Redesign",
     kind: "Custom-coded sites",
     pitch:
-      "Pixel-faithful clones and modern redesigns of dated small-business sites, rebuilt in fast, SEO-ready Next.js.",
+      "Dated small-business sites rebuilt as pixel-faithful clones or modern redesigns in fast, SEO-ready Next.js, so the business keeps its content and gets a site that loads instantly.",
     live: "kenneth-website-redesign.vercel.app",
     slug: "website-clone-redesign",
+    category: "WEBSITE REDESIGN · LIVE DEMO",
+    cta: "Live demo",
     repo: "website-clone-redesign",
     image: "/projects/kenneth-website-redesign.webp",
     tags: ["Next.js", "SEO", "Redesign"],
@@ -227,13 +241,6 @@ export const techStack = [
   "Tailwind",
   "PostgreSQL",
   "Python",
-] as const;
-
-export const processSteps = [
-  { cmd: "discover", title: "Discovery", body: "A short call on goals, current tools and what done looks like. You get scope, timeline and a fixed quote." },
-  { cmd: "build", title: "Build", body: "Small milestones on a live preview URL, so you click through real progress every few days." },
-  { cmd: "deploy", title: "Launch", body: "Tested on real devices, deployed to your domain, analytics on, and a walkthrough of everything shipped." },
-  { cmd: "support", title: "Support", body: "Fixes, tweaks and new features after launch, plus clean code and docs your team can own." },
 ] as const;
 
 /** This site's own source (public). */

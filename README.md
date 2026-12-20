@@ -12,13 +12,11 @@
 
 ## Features
 
-- **Photo hero**: Kenneth's real photo as a compact, cleanly framed portrait beside the headline. Neutral palette (white, off-white, charcoal, muted slate) with 1px borders and soft shadows. No 3D or illustrated graphics anywhere; every visual is a real photo or a real project screenshot
-- **Animations everywhere** (Motion): letter-by-letter name reveal, blur-in sections, count-up stats, typing terminal, 3D tilt cards with glare, magnetic buttons, custom cursor, scroll progress bar, text scramble on nav links, tech-stack marquee
-- **Real products**, marked with a "real product" badge: OneTapRent, ReduceTax, Shelf & Shed and SwitchTo8
-- **Demo builds**, in their own section and marked "demo · sample data": Orbitra SaaS MVP, AI Lead-Qualification Agent, AI Support Chatbot, Solar Booking Funnel and Website Clone & Redesign. The businesses and data are fictional, but the apps run live
-- Every card has a screenshot captured from its live URL and a Live link. Code links appear only for public repos; private ones show a "Private build" label
-- **Side-quest archive** styled as a terminal listing of more side projects (linked only where the repo or site is public) (trading bots, video automation, games, AI coursework)
-- Services, process and contact sections, with Fiverr, LinkedIn and GitHub links and a copy-email button
+- **Warm-paper editorial design**: light mode only, paper background (`#fbfaf7`), warm-stone case-study cards, deep-ochre accent. Newsreader for headings, Inter for body, JetBrains Mono for eyebrows, nav and chips
+- **Compact real photo** in the header and contact card; every other visual is a real project screenshot. No 3D, illustrations or animation gimmicks
+- **Split case-study cards**: category pill, title, live status line, problem → build → outcome description, tech chips, and a framed screenshot
+- Real products (OneTapRent, ReduceTax, Shelf & Shed, SwitchTo8) and Orbitra SaaS Dashboard are private builds: they link to the live site only. Public demo builds also get a "View code" link
+- Services, stack and a side-projects list (linked only where the repo or site is public), plus a contact card with email, Upwork, Fiverr, GitHub and LinkedIn
 - All content in one file: [`config/site.ts`](config/site.ts)
 - SEO: metadata, canonical URL, Open Graph + Twitter cards, generated OG image, `robots.txt`, `sitemap.xml`, JSON-LD Person schema
 - Light mode only. Respects `prefers-reduced-motion`. No horizontal scrolling (checked at 390 and 1280px)
@@ -40,7 +38,6 @@ Typical jobs this portfolio is built to win:
 
 - [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
 - Tailwind CSS v4
-- [Motion](https://motion.dev) for animation
 - `next/image`, `next/font`, `next/og`
 - Deploys to Vercel with zero configuration
 
@@ -68,7 +65,7 @@ npm run build && npm start
 Everything lives in [`config/site.ts`](config/site.ts):
 
 - `projects`: featured projects (name, pitch, live URL, `repo` only if public, screenshot in `public/projects/`, tags)
-- `archive`: the terminal-style list of extra repos
+- `archive`: the side-projects list
 - `PROFILE_PHOTO_URL`: the hero photo (self-hosted at `public/kenneth-sabangan.jpg`)
 - `UPWORK_URL`: your Upwork profile link, shown in Contact and the JSON-LD. Set it to "" to hide it
 - `services`, `techStack`, `processSteps`, `stats`
