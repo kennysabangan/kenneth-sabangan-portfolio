@@ -2,57 +2,125 @@
 
 :root {
   color-scheme: light;
-  --background: #fbfaf7;
-  --foreground: #1c1a17;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-paper: #fbfaf7;
-  --color-ink: #1c1a17;
-  --color-muted: #5e5a53;
-  --color-stone: #e9e6df;
-  --color-line: #dcd8cf;
-  --color-chip: #f1efea;
-  --color-edge: #88837a;
-  --color-ochre: #865700;
-  --color-ochre-deep: #6e4700;
-  --color-live: #0b7656;
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
-  --font-serif: var(--font-newsreader);
+  --color-canvas: #ffffff;
+  --color-surface: #f7f8f9;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+  --color-ink: #111827;
+  --color-secondary: #4b5563;
+  --color-muted: #6b7280;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-available: #059669;
+  --color-danger: #b91c1c;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
+}
+
+/* Touch only: hiding a classic scrollbar on desktop would shift the page sideways. */
+@media (pointer: coarse) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   overflow-wrap: break-word;
 }
 
 ::selection {
-  background: #e9e6df;
-  color: #1c1a17;
+  background: #dbeafe;
 }
 
 :focus-visible {
-  outline: 2px solid #865700;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+/* Side sheet used by the mobile menu and the project inquiry form. */
+.sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: 520px;
+  height: 100dvh;
+  overscroll-behavior: contain;
+  max-height: none;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  border-left: 1px solid var(--color-line);
+  transform: translateX(24px);
+  opacity: 0;
+  transition:
+    transform 220ms var(--ease-calm),
+    opacity 220ms var(--ease-calm),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.sheet[open] {
+  transform: none;
+  opacity: 1;
+}
+
+.sheet::backdrop {
+  background: rgb(17 24 39 / 0.4);
+  opacity: 0;
+  transition:
+    opacity 220ms var(--ease-calm),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .sheet[open] {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
   }
 }
