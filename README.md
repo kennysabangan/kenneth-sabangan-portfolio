@@ -1,8 +1,8 @@
 # Kenneth Sabangan: Full-Stack & AI Developer
 
-> A refined, animated, light-mode developer portfolio showing real shipped products plus live demo builds: custom-coded AI agents, chatbots, SaaS products and websites by Kenneth Sabangan, founder of ScaleSolving LLC.
+The portfolio of Kenneth Sabangan, founder of ScaleSolving LLC: 4 shipped products and 10 live demos across AI agents, SaaS, internal tools and booking websites.
 
-**Live site (planned):** https://kenneth-sabangan.vercel.app
+**Live site:** https://kenneth-sabangan.vercel.app
 
 ![Desktop screenshot of the portfolio at 1280px](docs/screenshot-desktop.jpg)
 
@@ -10,17 +10,20 @@
   <img src="docs/screenshot-mobile.jpg" alt="Mobile screenshot of the portfolio at 390px" width="300" />
 </p>
 
-## Features
+## What is in it
 
-- **Warm-paper editorial design**: light mode only, paper background (`#fbfaf7`), warm-stone case-study cards, deep-ochre accent. Newsreader for headings, Inter for body, JetBrains Mono for eyebrows, nav and chips
-- **Compact real photo** in the header and contact card; every other visual is a real project screenshot. No 3D, illustrations or animation gimmicks
-- **Split case-study cards**: category pill, title, live status line, problem → build → outcome description, tech chips, and a framed screenshot
-- Real products (OneTapRent, ReduceTax, Shelf & Shed, SwitchTo8) and Orbitra SaaS Dashboard are private builds: they link to the live site only. Public demo builds also get a "View code" link
-- Services, stack and a side-projects list (linked only where the repo or site is public), plus a contact card with email, Upwork, Fiverr, GitHub and LinkedIn
-- All content in one file: [`config/site.ts`](config/site.ts)
-- SEO: metadata, canonical URL, Open Graph + Twitter cards, generated OG image, `robots.txt`, `sitemap.xml`, JSON-LD Person schema
-- Light mode only. Respects `prefers-reduced-motion`. No horizontal scrolling (checked at 390 and 1280px)
-- No environment variables required
+| Route | Purpose |
+| --- | --- |
+| `/` | Hero, filterable work grid, services, stack, side projects and contact |
+| `/work/[slug]` | 14 statically generated case studies: problem, solution, capabilities, architecture and links |
+| 404 | Recovery to the home page or the work grid |
+
+- **Project inquiry**: a sheet that opens from the header, hero, case studies and contact section. It validates four fields, then prepares an email draft and a copyable brief. There is no backend, and the page says that nothing has been sent.
+- **Design**: light mode only, white canvas, Inter, one blue accent, hairline borders. Every visual is a real photo or screenshot.
+- **Private code**: only public repositories get a Code link. `PublicRepo` in `config/site.ts` makes any other repository a type error.
+- **SEO**: metadata and Open Graph per page, sitemap with every case study, `robots.txt` and JSON-LD.
+
+Every route and state is mapped, with screenshots and audit notes, in [docs/SCREEN_MAP.md](docs/SCREEN_MAP.md).
 
 ## Upwork-style use cases
 
@@ -36,10 +39,9 @@ Typical jobs this portfolio is built to win:
 
 ## Tech stack (this site)
 
-- [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
-- Tailwind CSS v4
-- `next/image`, `next/font`, `next/og`
-- Deploys to Vercel with zero configuration
+- [Next.js 16](https://nextjs.org) (App Router), React 19 and TypeScript
+- Tailwind CSS v4, `framer-motion` and `lucide-react`
+- Deploys to Vercel with no environment variables
 
 ## Local setup
 
@@ -52,8 +54,6 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
 Production build:
 
 ```bash
@@ -62,19 +62,11 @@ npm run build && npm start
 
 ## Editing content
 
-Everything lives in [`config/site.ts`](config/site.ts):
+Everything lives in [`config/site.ts`](config/site.ts): `projects` (cards and case studies), `archive` (side projects), `services`, `techStack`, `proofPoints` and contact links.
 
-- `projects`: featured projects (name, pitch, live URL, `repo` only if public, screenshot in `public/projects/`, tags)
-- `archive`: the side-projects list
-- `PROFILE_PHOTO_URL`: the hero photo (self-hosted at `public/kenneth-sabangan.jpg`)
-- `UPWORK_URL`: your Upwork profile link, shown in Contact and the JSON-LD. Set it to "" to hide it
-- `services`, `techStack`, `processSteps`, `stats`
+To refresh a project screenshot, capture the live site at 1280×800 and save it as a WebP in `public/projects/`. If the domain changes, update `site.url`.
 
-To refresh a project screenshot, capture the live site at 1440×900 and save it as a WebP in `public/projects/`.
-
-## Deploy
-
-Import the repo in Vercel and deploy. No environment variables are needed. If the domain changes, update `site.url` in `config/site.ts`.
+Design and audit rules for contributors are in [`.claude/skills/`](.claude/skills/).
 
 ---
 

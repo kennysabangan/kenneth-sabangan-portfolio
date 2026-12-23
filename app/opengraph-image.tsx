@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#fbfaf7",
-          color: "#1c1a17",
+          background: "#ffffff",
+          color: "#111827",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,8 +27,8 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#865700",
-              color: "#fbfaf7",
+              background: "#111827",
+              color: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -38,24 +38,24 @@ export default function OpengraphImage() {
           >
             KS
           </div>
-          <div style={{ fontSize: 28, color: "#5e5a53" }}>{site.url.replace("https://", "")}</div>
+          <div style={{ fontSize: 28, color: "#4b5563" }}>{site.url.replace("https://", "")}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 104, fontWeight: 400, letterSpacing: -3, fontFamily: "serif" }}>{site.name}</div>
-          <div style={{ fontSize: 38, marginTop: 16, color: "#1c1a17" }}>{site.role}</div>
-          <div style={{ fontSize: 32, marginTop: 8, color: "#5e5a53" }}>{`Founder of ${site.company}`}</div>
+          <div style={{ fontSize: 96, fontWeight: 600, letterSpacing: -3 }}>{site.name}</div>
+          <div style={{ fontSize: 38, marginTop: 16, color: "#111827" }}>{site.role}</div>
+          <div style={{ fontSize: 32, marginTop: 8, color: "#4b5563" }}>{`Founder of ${site.company}`}</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 26 }}>
-          {["AI agents", "Chatbots", "SaaS MVPs", "Websites"].map((t) => (
+          {["AI agents", "Automation", "SaaS products", "Websites"].map((t) => (
             <div
               key={t}
               style={{
                 display: "flex",
                 padding: "10px 22px",
                 borderRadius: 6,
-                border: "1px solid #dcd8cf",
-                background: "#f1efea",
-                color: "#1c1a17",
+                border: "1px solid #e5e7eb",
+                background: "#f7f8f9",
+                color: "#111827",
               }}
             >
               {t}

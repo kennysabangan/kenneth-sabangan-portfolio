@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Inter } from "next/font/google";
+import { InquiryProvider } from "@/components/inquiry";
+import { SiteFooter } from "@/components/sections";
+import { SiteHeader } from "@/components/site-header";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500"] });
-const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 const title = `${site.name}, ${site.role}`;
 
@@ -57,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbfaf7",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -76,16 +72,17 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${mono.variable} ${newsreader.variable} antialiased`}
-    >
-      <body className="min-h-dvh bg-paper font-sans text-ink">
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} antialiased`}>
+      <body className="min-h-dvh font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        {children}
+        <InquiryProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </InquiryProvider>
       </body>
     </html>
   );
